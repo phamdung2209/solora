@@ -54,17 +54,17 @@ const TierlyTermsPage = () => {
         subscriptions are billed through Shopify&rsquo;s billing system and are subject to
         Shopify&rsquo;s terms. Pro is currently $9.99 per month or $99 per year and includes a
         7-day free trial; the trial is available once per store, so switching plans or
-        resubscribing does not start a new one. The Free plan allows one active offer. Prices
+        resubscribing does not start a new one. The Free plan allows up to three active offers. Prices
         are shown in the app and may change with notice. You can cancel at any time, and
         Shopify prorates the current period.
       </p>
       <p>
         If your plan drops to Free, offers beyond what the Free plan allows are{' '}
-        <strong>paused, not deleted</strong>. Tierly keeps one active offer running where it
-        can — but scheduling and variant-level targeting are Pro features, so if every one of
-        your active offers uses them, all of them pause until you upgrade or edit one. Your
+        <strong>paused, not deleted</strong>. Tierly keeps up to three active offers running where it
+        can — but scheduling and variant-level targeting are Pro features, so if your
+        active offers use them, those pause until you upgrade or edit them. Your
         configuration and your statistics are retained. When you drop to Free you choose which
-        active offer stays on, and upgrading does not switch paused offers back on: you turn
+        active offers stay on, and upgrading does not switch paused offers back on: you turn
         on the ones you want.
       </p>
 

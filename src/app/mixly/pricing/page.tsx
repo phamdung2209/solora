@@ -29,7 +29,7 @@ const plans = [
     price: '$0',
     cadence: 'forever',
     features: [
-      '1 active bundle',
+      '3 active bundles',
       'Frequently Bought Together or Buy X Get Y bundles',
       'Storefront widgets on product and cart',
       'Automatic checkout discounts',
@@ -87,7 +87,7 @@ const MixlyPricingPage = () => (
         </div>
 
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          One free bundle, forever, or unlimited bundles on Pro. No usage fees, no revenue
+          Three free bundles, forever, or unlimited bundles on Pro. No usage fees, no revenue
           share — just a flat monthly or yearly price billed through Shopify.
         </p>
       </div>
@@ -98,7 +98,7 @@ const MixlyPricingPage = () => (
         id="plans"
         eyebrow="Plans"
         title="Free vs Pro"
-        lead="The free plan is a real plan, not a trial — one active Frequently Bought Together or Buy X Get Y bundle runs indefinitely, with the storefront widgets and the automatic checkout discount included."
+        lead="The free plan is a real plan, not a trial — up to three active Frequently Bought Together or Buy X Get Y bundles run indefinitely, with the storefront widgets and the automatic checkout discount included."
       >
         <div className="grid gap-4 sm:grid-cols-2">
           {plans.map(({ name, price, cadence, features, featured }) => (
@@ -159,9 +159,9 @@ const MixlyPricingPage = () => (
         lead="Moving back to Free pauses bundles — it does not remove them."
       >
         <Callout title="What happens when you downgrade">
-          Free runs one active Frequently Bought Together or Buy X Get Y bundle without a schedule. When you
-          move back to it you choose which bundle stays on, with the most recently edited
-          eligible one preselected. Build Your Own and scheduled bundles pause, and your
+          Free runs up to three active Frequently Bought Together or Buy X Get Y bundles without a schedule. When you
+          move back to it you choose which bundles stay on, with the most recently edited
+          eligible ones preselected. Build Your Own and scheduled bundles pause, and your
           home screen names exactly which ones. Nothing is removed, and upgrading doesn&rsquo;t
           switch paused bundles back on: you turn on the ones you want.
         </Callout>

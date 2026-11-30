@@ -121,8 +121,8 @@ const PostPage = () => (
 
     <h2>What the Free plan includes</h2>
     <p>
-      Mixly’s Free plan runs one active bundle, either Frequently Bought Together or Buy X Get Y. That is enough to test one offer on
-      your best-selling product. The Build Your Own type, where shoppers pick their own combination, and unlimited bundles are on the
+      Mixly’s Free plan runs up to three active bundles, each Frequently Bought Together or Buy X Get Y. That is enough to test offers on
+      your best-selling products. The Build Your Own type, where shoppers pick their own combination, and unlimited bundles are on the
       Pro plan.
     </p>
 

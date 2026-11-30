@@ -63,7 +63,7 @@ const apps = [
     mark: '◆',
     icon: '/solora-tierly.webp',
     status: 'live',
-    pricing: 'Free: 1 active offer · Pro: $9.99/mo or $99/yr',
+    pricing: 'Free: 3 active offers · Pro: $9.99/mo or $99/yr',
     description:
       'Automatic quantity breaks and tiered pricing — applied at checkout, no code. Lifts average order value.',
     links: [
@@ -79,7 +79,7 @@ const apps = [
     mark: '◈',
     icon: '/solora-mixly.png',
     status: 'live',
-    pricing: 'Free: 1 active bundle · Pro: $12.99/mo or $129/yr',
+    pricing: 'Free: 3 active bundles · Pro: $12.99/mo or $129/yr',
     description:
       'Frequently Bought Together, Build Your Own, and BOGO bundles — discounted at checkout without creating a single new product, variant, or SKU.',
     links: [

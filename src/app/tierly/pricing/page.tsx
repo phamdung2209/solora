@@ -29,7 +29,7 @@ const plans = [
     price: '$0',
     cadence: 'forever',
     features: [
-      '1 active offer',
+      '3 active offers',
       'Percentage, fixed and per-item tiers',
       'Product and collection targeting',
       'Storefront price table and cart upsell',
@@ -89,7 +89,7 @@ const TierlyPricingPage = () => (
         </div>
 
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          One free offer, forever, or unlimited offers on Pro. No usage fees, no revenue
+          Three free offers, forever, or unlimited offers on Pro. No usage fees, no revenue
           share — just a flat monthly or yearly price billed through Shopify.
         </p>
       </div>
@@ -100,7 +100,7 @@ const TierlyPricingPage = () => (
         id="plans"
         eyebrow="Plans"
         title="Free vs Pro"
-        lead="The free plan is a real plan, not a trial — one active volume offer runs indefinitely, with the storefront price table and the automatic checkout discount included."
+        lead="The free plan is a real plan, not a trial — up to three active volume offers run indefinitely, with the storefront price table and the automatic checkout discount included."
       >
         <div className="grid gap-4 sm:grid-cols-2">
           {plans.map(({ name, price, cadence, features, featured }) => (
@@ -166,12 +166,11 @@ const TierlyPricingPage = () => (
         lead="Moving back to Free pauses offers — it does not remove them."
       >
         <Callout title="What happens when you downgrade">
-          Free runs one active offer, so Tierly keeps one running and pauses the rest. Two
-          things are Pro-only — scheduling and variant-level targeting — so if every one of
-          your active offers uses one of them, there is no Free-eligible offer to keep and all
-          of them pause until you upgrade or edit one. Nothing is deleted either way: your
+          Free runs up to three active offers, so Tierly keeps up to three running and pauses the rest. Two
+          things are Pro-only — scheduling and variant-level targeting — so any
+          active offer that uses one of them is paused until you upgrade or edit it. Nothing is deleted either way: your
           offers, their targeting and your statistics stay put. When you drop to Free you choose
-          which active offer stays on, and upgrading doesn&rsquo;t switch paused offers back on:
+          which active offers stay on, and upgrading doesn&rsquo;t switch paused offers back on:
           you turn on the ones you want.
         </Callout>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">

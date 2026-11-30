@@ -163,7 +163,7 @@ const PostPage = () => (
       appears in the cart and at checkout once a line reaches a tier. It picks the tier from the quantity of each
       cart line, so two variants or two different products do not add up to a tier. The highest tier reached applies
       and tiers do not stack. The storefront shows a price table on product pages and an upsell on the cart page,
-      and the app has a free plan that runs one active offer.
+      and the app has a free plan that runs up to three active offers.
     </p>
     <p>
       You can find Tierly on the{' '}

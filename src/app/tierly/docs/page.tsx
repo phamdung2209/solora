@@ -303,7 +303,7 @@ const plans = [
     price: '$0',
     cadence: 'forever',
     features: [
-      '1 active offer',
+      '3 active offers',
       'All three tier types',
       'Product & collection targeting, with exclusions',
       'Automatic checkout discounts',
@@ -791,7 +791,7 @@ const TierlyDocsPage = () => (
           id="plans"
           eyebrow="Billing"
           title="Free vs Pro"
-          lead="The free plan is a real plan, not a trial — one active offer runs indefinitely with automatic checkout discounts and the storefront price table included."
+          lead="The free plan is a real plan, not a trial — up to three active offers run indefinitely with automatic checkout discounts and the storefront price table included."
         >
           <div className="grid gap-4 sm:grid-cols-2">
             {plans.map(({ name, price, cadence, features, featured }) => (
@@ -825,9 +825,9 @@ const TierlyDocsPage = () => (
 
           <div className="mt-4">
             <Callout title="Downgrading pauses offers — it never deletes them">
-              Move back to Free and nothing is removed. Tierly keeps one Free-eligible offer
+              Move back to Free and nothing is removed. Tierly keeps up to three Free-eligible offers
               running, pauses the rest, and the dashboard tells you which ones. An offer using a
-              Pro-only trait — a schedule, or variant-level targeting — is never the one kept, and
+              Pro-only trait — a schedule, or variant-level targeting — is never one of those kept, and
               its dates are preserved rather than stripped, so a Black Friday ladder does not come
               back running all year round. If every active offer uses a Pro trait, they all pause.
               Upgrading doesn&rsquo;t switch paused offers back on: turn on the ones you want from

@@ -101,7 +101,7 @@ const PostPage = () => (
 
     <h2>Step 3: Save and activate</h2>
     <p>
-      A new offer is Active as soon as you save it. On the Free plan you can have one active offer. If you try to save a second active
+      A new offer is Active as soon as you save it. On the Free plan you can have up to three active offers. If you try to save a fourth active
       one, Tierly stops you with a limit message. Pro removes that limit and adds start and end dates, which suits a seasonal sale.
     </p>
 
@@ -145,7 +145,7 @@ const PostPage = () => (
     <h2>Try it with Tierly</h2>
     <p>
       Tierly is a Shopify app we build. It turns a quantity ladder into an automatic discount through Shopify Functions, shows the
-      tiers on the product page, and has a free plan with one active offer. Install it from the{' '}
+      tiers on the product page, and has a free plan with up to three active offers. Install it from the{' '}
       <a href="https://apps.shopify.com/solora-tierly" target="_blank" rel="noopener noreferrer">Tierly page on the Shopify App Store</a>.
     </p>
   </LegalShell>
