@@ -160,8 +160,8 @@ const MixlyPricingPage = () => (
       >
         <Callout title="What happens when you downgrade">
           Free runs up to three active Frequently Bought Together or Buy X Get Y bundles without a schedule. When you
-          move back to it you choose which bundles stay on, with the most recently edited
-          eligible ones preselected. Build Your Own and scheduled bundles pause, and your
+          move back to it from Billing you tick which bundles stay on, with the most recently
+          edited eligible ones preselected; a downgrade made in Shopify keeps the three most recently edited. Build Your Own and scheduled bundles pause, and your
           home screen names exactly which ones. Nothing is removed, and upgrading doesn&rsquo;t
           switch paused bundles back on: you turn on the ones you want.
         </Callout>

@@ -545,7 +545,7 @@ const TierlyDocsPage = () => (
             <Card className="p-6">
               <h3 className="text-base font-semibold">3. Activate it</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                A new offer is Active and goes live as soon as you save it. On Free, saving fails with a limit message if you already have an active offer. On Pro you can also give it a start and end
+                A new offer is Active and goes live as soon as you save it. On Free, saving fails with a limit message if you already have three active offers. On Pro you can also give it a start and end
                 date for a seasonal or flash sale — outside that window the offer sits idle
                 without you having to remember to switch it off. Give it an end date and the price
                 table adds an{' '}

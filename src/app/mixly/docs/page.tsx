@@ -950,8 +950,8 @@ const MixlyDocsPage = () => (
           <div className="mt-4">
             <Callout title="Downgrading never deletes anything">
               Free runs up to three active Frequently Bought Together or Buy X Get Y bundles without a schedule. Move back to Free and Mixly pauses every
-              Build Your Own and scheduled bundle, lets you pick which bundles stay on, up to three (the most recently edited eligible ones are
-              preselected), and names on your home screen which ones it paused. Those bundles stay paused while the store is on Free, even after a reinstall. Nothing is removed.
+              Build Your Own and scheduled bundle and keeps up to three of the rest running (cancel from Billing and you tick which ones, with the most
+              recently edited eligible ones preselected; otherwise the three most recently edited stay on), and names on your home screen which ones it paused. Those bundles stay paused while the store is on Free, even after a reinstall. Nothing is removed.
               Returning to Pro doesn&rsquo;t switch them back on: turn on the ones you want from Product bundles. Shopify handles the billing throughout: you approve the charge
               in your admin and it lands on your regular Shopify bill, so Mixly never sees your card
               details. The price is flat, with no usage fees and no revenue share.
