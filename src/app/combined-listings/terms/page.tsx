@@ -32,7 +32,7 @@ const CombinedListingsTermsPage = () => {
       <h2>1. The Service</h2>
       <p>
         Combined Listings lets Shopify merchants link separate products into one combined listing,
-        show colour and image swatches on product, collection and search pages, filter the product
+        show color and image swatches on product, collection and search pages, filter the product
         gallery by the selected variant, and show one collection card per variant.
       </p>
 
@@ -58,7 +58,7 @@ const CombinedListingsTermsPage = () => {
         free trial. Prices are shown in the app and may change with notice.
       </p>
       <p>
-        You can cancel at any time. Cancelling moves your store to the Free plan immediately and
+        You can cancel at any time. Canceling moves your store to the Free plan immediately and
         Shopify credits the unused part of the billing period. Moving to a lower paid plan takes
         effect at your next billing cycle. When a lower plan allows fewer groups, your most
         recently edited groups stay live up to the new limit (10 on Free) and the rest are{' '}

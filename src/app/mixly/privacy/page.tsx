@@ -61,7 +61,7 @@ const MixlyPrivacyPage = () => {
           a session, that person is a member of your team — never one of your customers.
         </li>
         <li>
-          <strong>Feature requests</strong> — if you post to the Feature Requests board
+          <strong>Feature requests</strong> — if you post to the Feature requests board
           inside the app, we store the title and description you write, any comments you
           add, and a record of which stores voted. Requests and comments we approve are
           shown to other Mixly merchants{' '}
@@ -93,7 +93,7 @@ const MixlyPrivacyPage = () => {
           and displaying bundles on your storefront.
         </li>
         <li>To show you analytics about how your bundles perform.</li>
-        <li>To run the in-app Feature Requests board and decide what to build next.</li>
+        <li>To run the in-app Feature requests board and decide what to build next.</li>
         <li>To operate, maintain, secure, and support the service.</li>
       </ul>
       <p>We do not sell your data or use it for advertising.</p>

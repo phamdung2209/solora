@@ -27,13 +27,13 @@ const docsLinks = [
     icon: LayersIcon,
     href: '/tierly/docs',
     title: 'Tierly docs',
-    text: 'Setup, storefront behaviour, and troubleshooting.',
+    text: 'Setup, storefront behavior, and troubleshooting.',
   },
   {
     icon: LayersIcon,
     href: '/mixly/docs',
     title: 'Mixly docs',
-    text: 'Setup, storefront behaviour, and troubleshooting.',
+    text: 'Setup, storefront behavior, and troubleshooting.',
   },
   {
     icon: LayersIcon,
@@ -180,8 +180,8 @@ const SupportPage = () => (
         title="Have an idea for a feature?"
         lead="Every app has a way to tell us directly, without emailing support."
       >
-        <Callout title="Use the Feature Requests board in the app">
-          Tierly, Mixly and Combined Listings each have a Feature Requests board built into the app — open
+        <Callout title="Use the Feature requests board in the app">
+          Tierly, Mixly and Combined Listings each have a Feature requests board built into the app — open
           the app from your Shopify admin, post your idea or vote on someone else&rsquo;s, and
           the ones merchants want most are what we build next.
         </Callout>

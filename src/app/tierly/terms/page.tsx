@@ -70,7 +70,7 @@ const TierlyTermsPage = () => {
 
       <h2>5. Feature requests</h2>
       <p>
-        Content you submit to the Feature Requests board inside the app, comments
+        Content you submit to the Feature requests board inside the app, comments
         included, may be published to other Tierly merchants alongside your store name,
         so do not submit anything confidential. We may act on, decline, or ignore any
         request, and nothing on the board is a commitment to build a feature.

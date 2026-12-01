@@ -53,20 +53,20 @@ const MixlyTermsPage = () => {
         Mixly offers a Free plan and a paid Pro plan, billed monthly or annually. Paid
         subscriptions are billed through Shopify&rsquo;s billing system and are subject to
         Shopify&rsquo;s terms. Pro is currently $12.99 per month or $129 per year and
-        includes a 7-day free trial; the Free plan allows up to three active bundles, of the
+        includes a 7-day free trial the first time a store subscribes; the Free plan allows up to three active bundles, of the
         Frequently Bought Together or Buy X Get Y type. Prices are shown in the app and may change with
-        notice. You can cancel at any time and will retain Pro features until the end of the
-        current billing period.
+        notice. You can cancel at any time from Plans & billing. Canceling ends Pro right away and
+        moves your store to the Free plan; Shopify credits the unused part of the current billing period.
       </p>
       <p>
         If your plan drops to Free, bundles beyond what the Free plan allows are{' '}
         <strong>paused, not deleted</strong>. Your configuration and your statistics are
-        retained, so upgrading again re-activates what you had.
+        retained. After you upgrade again, you choose which paused bundles to switch back on.
       </p>
 
       <h2>5. Feature requests</h2>
       <p>
-        Content you submit to the Feature Requests board inside the app, comments
+        Content you submit to the Feature requests board inside the app, comments
         included, may be published to other Mixly merchants alongside your store name,
         so do not submit anything confidential. We review submissions and may edit,
         decline, or remove them. Posting a request does not obligate us to build it, and

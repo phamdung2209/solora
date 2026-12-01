@@ -50,13 +50,13 @@ const PostPage = () => (
 
     <h2>Per-item tiers versus order-level discounts</h2>
     <p>
-      The distinction that really changes behaviour is what the quantity is counted against. With a per-item tier,
+      The distinction that really changes behavior is what the quantity is counted against. With a per-item tier,
       the discount depends on how many of that product the customer buys. With an order-level discount, it depends
       on the whole cart, for example the total spend or the total number of items.
     </p>
     <p>
       Per-item tiers are easy for shoppers to understand because the offer sits next to the product. Order-level
-      discounts suit stores that want to raise the basket size across the catalogue. Neither is better in general.
+      discounts suit stores that want to raise the basket size across the catalog. Neither is better in general.
       Pick the one that matches what you want customers to do.
     </p>
     <p>

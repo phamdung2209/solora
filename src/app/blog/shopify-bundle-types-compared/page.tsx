@@ -110,7 +110,7 @@ const PostPage = () => (
     <p>
       Mixly is a Shopify app we build that offers all three types: Frequently Bought Together, Build Your Own (shown as &ldquo;Mix &amp;
       match&rdquo; in the theme editor) and BOGO (&ldquo;Buy X get Y&rdquo;). It follows the discount-rule approach above: a bundle is a rule
-      that Shopify applies as an automatic discount at checkout, so nothing is added to your catalogue, no bundle products or inventory are
+      that Shopify applies as an automatic discount at checkout, so nothing is added to your catalog, no bundle products or inventory are
       created, and product prices never change on the product page. Offers appear on product pages and the cart page. It has a free plan that
       covers up to three active bundles of the Frequently Bought Together or Buy X Get Y type.
     </p>

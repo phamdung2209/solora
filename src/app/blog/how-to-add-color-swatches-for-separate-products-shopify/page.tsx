@@ -124,8 +124,8 @@ const PostPage = () => (
         features. If you downgrade, nothing is deleted. The extra groups are paused and their swatches hidden.
       </li>
       <li>
-        Swatches on cards that load later, such as after a filter or sort, appear on card layouts the app recognises. If your theme is
-        not recognised, email us with its name.
+        Swatches on cards that load later, such as after a filter or sort, appear on card layouts the app recognizes. If your theme is
+        not recognized, email us with its name.
       </li>
       <li>
         The optional Card per variant setting shows one collection card per color. It changes how the collection page counts products and

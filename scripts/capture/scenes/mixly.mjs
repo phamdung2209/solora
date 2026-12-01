@@ -277,7 +277,7 @@ export const mixlyScenes = [
       await rec.hold(600)
       await rec.still()
       await rec.show({ x: 560, y: 120 })
-      await rec.zoom('.mixly', 1.2, { focus: { y: 0.8 } })
+      await rec.zoom('.mixly', 1.05)
       await rec.move('.mixly-card:nth-of-type(2)', 560)
       await rec.hold(800)
       await rec.move('.mixly-card:nth-of-type(3)', 460)

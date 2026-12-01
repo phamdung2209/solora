@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { compareRows, plans, type Cell } from '@/app/mixly/plans'
 import { Callout, Section } from '@/components/docs-shell'
+import { FaqList } from '@/app/mixly/faq'
 import { ArrowRightIcon, CheckIcon, MailIcon } from '@/components/icons'
 import { buttonVariants } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -12,44 +14,68 @@ import { cn } from '@/lib/utils'
 export const metadata: Metadata = {
   title: 'Mixly — Pricing',
   description:
-    'Mixly pricing: a free plan with one always-on bundle, and a Pro plan at $12.99/mo or $129/yr with unlimited bundles and analytics.',
+    'Mixly pricing: a Free plan with 3 active bundles, and Pro at $12.99 a month or $129 a year with all three bundle types, scheduling and analytics.',
   alternates: { canonical: '/mixly/pricing' },
   openGraph: {
     title: 'Mixly — Pricing | Solora',
     description:
-      'Mixly pricing: a free plan with one always-on bundle, and a Pro plan at $12.99/mo or $129/yr with unlimited bundles and analytics.',
+      'Mixly pricing: a Free plan with 3 active bundles, and Pro at $12.99 a month or $129 a year with all three bundle types, scheduling and analytics.',
     url: '/mixly/pricing',
     images: [siteConfig.ogImage],
   },
 }
 
-const plans = [
+const faqs = [
   {
-    name: 'Free',
-    price: '$0',
-    cadence: 'forever',
-    features: [
-      '3 active bundles',
-      'Frequently Bought Together or Buy X Get Y bundles',
-      'Storefront widgets on product and cart',
-      'Automatic checkout discounts',
-    ],
-    featured: false,
+    q: 'Is there a free trial?',
+    a: 'Yes. Pro and Pro Annual both start with a 7-day free trial, and nothing is charged until it ends. The trial is available once per store, the first time it subscribes. Subscribing again later, or switching between paid plans, does not start a new trial.',
   },
   {
-    name: 'Pro',
-    price: '$12.99',
-    cadence: 'per month, or $129/yr',
-    features: [
-      'Unlimited active bundles',
-      'All three bundle types',
-      'Bundle analytics',
-      'Priority support',
-      '7-day free trial',
-    ],
-    featured: true,
+    q: 'How do I cancel, and what happens to the money?',
+    a: 'Open Plans & billing in the Mixly admin, click Cancel plan and confirm Downgrade to Free. Pro ends immediately and your store moves to Free the same day. Mixly cancels with proration, so Shopify credits the unused part of the current period. Cancel before a trial ends and nothing is charged.',
+  },
+  {
+    q: 'What happens when I reach the Free limit?',
+    a: 'Free runs 3 active bundles. With 3 active, a new bundle is saved as paused, and turning on another one shows: Free shops can run up to 3 active bundles. Upgrade to activate more. Pausing or deleting an active bundle frees a slot.',
+  },
+  {
+    q: 'What happens to my bundles if I downgrade?',
+    a: 'Nothing is deleted. Build Your Own and scheduled bundles pause, because Free cannot run them, and up to three of the rest stay on. When you cancel from Plans & billing you tick which ones stay on, with the most recently edited ones preselected. Paused bundles stay paused when you upgrade again, so you turn on the ones you want.',
+  },
+  {
+    q: 'Does the Free plan expire?',
+    a: 'No. Free has no time limit and no trial clock. Three active Frequently Bought Together or Buy X Get Y bundles keep running for as long as you like, with no usage fees.',
+  },
+  {
+    q: 'How and in what currency am I billed?',
+    a: 'Through Shopify only. You approve the charge once in your Shopify admin and it appears on your regular Shopify bill, so Mixly never sees your card. Plans are priced in US dollars: Pro is $12.99 every 30 days and Pro Annual is $129 once a year.',
+  },
+  {
+    q: 'Can I switch between monthly and yearly?',
+    a: 'Yes, from Plans & billing. A switch between Pro and Pro Annual takes effect on your next billing date, so you are never charged twice for the same period, and it does not start a new trial.',
+  },
+  {
+    q: 'Is support different on Pro?',
+    a: 'No. Every plan, Free included, gets the same live chat with the Solora team from inside the Mixly admin.',
   },
 ]
+
+const Mark = ({ value }: { value: Cell }) => {
+  if (typeof value === 'string') return <span className="text-foreground">{value}</span>
+  return value ? (
+    <>
+      <CheckIcon aria-hidden className="size-4 text-foreground" />
+      <span className="sr-only">Included</span>
+    </>
+  ) : (
+    <>
+      <span aria-hidden className="text-muted-foreground">
+        &mdash;
+      </span>
+      <span className="sr-only">Not included</span>
+    </>
+  )
+}
 
 const MixlyPricingPage = () => (
   <>
@@ -100,17 +126,12 @@ const MixlyPricingPage = () => (
         title="Free vs Pro"
         lead="The free plan is a real plan, not a trial — up to three active Frequently Bought Together or Buy X Get Y bundles run indefinitely, with the storefront widgets and the automatic checkout discount included."
       >
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
           {plans.map(({ name, price, cadence, features, featured }) => (
             <Card key={name} className={cn('p-6', featured && 'ring-1 ring-ring')}>
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-base font-semibold">{name}</h3>
-                {featured && (
-                  <span className="rounded-full bg-primary px-2.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wide text-primary-foreground">
-                    Most complete
-                  </span>
-                )}
-              </div>
+                              </div>
               <p className="mt-3 flex items-baseline gap-1.5">
                 <span className="text-2xl font-bold tracking-tight">{price}</span>
                 <span className="text-sm text-muted-foreground">{cadence}</span>
@@ -125,6 +146,45 @@ const MixlyPricingPage = () => (
               </ul>
             </Card>
           ))}
+        </div>
+      </Section>
+
+      <Section
+        id="compare"
+        eyebrow="Compare"
+        title="Compare plans"
+        lead="Every plan side by side. Pro and Pro Annual have the same features; only the billing cadence differs."
+      >
+        <div className="overflow-x-auto rounded-xl border bg-card">
+          <table className="w-full min-w-[34rem] text-left text-sm">
+            <caption className="sr-only">Mixly plans compared feature by feature</caption>
+            <thead className="border-b bg-muted/40">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold">
+                  Feature
+                </th>
+                {plans.map(({ name }) => (
+                  <th key={name} scope="col" className="px-4 py-3 font-semibold">
+                    {name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y">
+              {compareRows.map(({ label, free, pro, annual }) => (
+                <tr key={label}>
+                  <th scope="row" className="px-4 py-3 font-medium text-foreground">
+                    {label}
+                  </th>
+                  {[free, pro, annual].map((value, idx) => (
+                    <td key={idx} className="px-4 py-3 text-muted-foreground">
+                      <Mark value={value} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Section>
 
@@ -146,8 +206,9 @@ const MixlyPricingPage = () => (
             The price is flat: <strong className="font-semibold text-foreground">$12.99/mo or
             $129/yr</strong>, with no usage fees and no revenue share, whichever cadence you pick.
             Both cadences start with a{' '}
-            <strong className="font-semibold text-foreground">7-day free trial</strong>, so you can
-            try every Pro feature before the first charge.
+            <strong className="font-semibold text-foreground">7-day free trial</strong> the first
+            time a store subscribes, so you can try every Pro feature before the first charge. The
+            trial is once per store; a store that has subscribed before is charged from the start.
           </p>
         </div>
       </Section>
@@ -165,6 +226,15 @@ const MixlyPricingPage = () => (
           home screen names exactly which ones. Nothing is removed, and upgrading doesn&rsquo;t
           switch paused bundles back on: you turn on the ones you want.
         </Callout>
+      </Section>
+
+      <Section
+        id="questions"
+        eyebrow="Questions"
+        title="Pricing questions"
+        lead="Trials, canceling, limits and billing, answered."
+      >
+        <FaqList items={faqs} />
       </Section>
 
       <section className="border-t pt-14 text-center">

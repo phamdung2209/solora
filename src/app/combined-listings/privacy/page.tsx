@@ -45,7 +45,7 @@ const CombinedListingsPrivacyPage = () => {
         </li>
         <li>
           <strong>App configuration</strong> — the groups you create (title, option name, and for each
-          member product its ID, handle, option value and swatch colour or image), your auto-group
+          member product its ID, handle, option value and swatch color or image), your auto-group
           rules, your variant-to-image mappings, your swatch appearance, and your card-per-variant
           settings.
         </li>

@@ -9,6 +9,8 @@ import { Card } from '@/components/ui/card'
 import { siteConfig } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
+import { Bold, FaqList } from '../faq-list'
+
 export const metadata: Metadata = {
   title: 'Combined Listings — Pricing',
   description:
@@ -24,11 +26,98 @@ export const metadata: Metadata = {
 }
 
 const plans = [
-  { name: 'Free', price: '$0', cadence: 'forever', features: ['10 groups', 'Every feature included'], featured: false },
-  { name: 'Starter', price: '$9.99', cadence: 'per month', features: ['200 groups', 'Every feature included', '7-day free trial'], featured: false },
-  { name: 'Growth', price: '$19.99', cadence: 'per month', features: ['1,000 groups', 'Every feature included', '7-day free trial'], featured: false },
-  { name: 'Pro', price: '$39.99', cadence: 'per month', features: ['Unlimited groups', 'Every feature included', '7-day free trial'], featured: false },
+  {
+    name: 'Free',
+    price: '$0',
+    cadence: 'forever',
+    features: [
+      '10 live groups',
+      'Swatches on product, collection and search',
+      'Variant images and sold-out styles',
+      'Auto-group rules, CSV import and export',
+    ],
+  },
+  { name: 'Starter', price: '$9.99', cadence: 'per month', features: ['200 live groups', 'Everything in Free', '7-day free trial'] },
+  { name: 'Growth', price: '$19.99', cadence: 'per month', features: ['1,000 live groups', 'Everything in Starter', '7-day free trial'] },
+  { name: 'Pro', price: '$39.99', cadence: 'per month', features: ['Unlimited live groups', 'Everything in Growth', '7-day free trial'] },
 ]
+
+type Cell = boolean | string
+
+const compareRows: { feature: string; cells: [Cell, Cell, Cell, Cell] }[] = [
+  { feature: 'Price', cells: ['$0', '$9.99 / 30 days', '$19.99 / 30 days', '$39.99 / 30 days'] },
+  { feature: 'Live groups', cells: ['10', '200', '1,000', 'Unlimited'] },
+  { feature: 'Free trial', cells: ['Not needed', '7 days', '7 days', '7 days'] },
+  { feature: 'Swatches on product, collection and search pages', cells: [true, true, true, true] },
+  { feature: 'Color, image and text swatches', cells: [true, true, true, true] },
+  { feature: 'Variant images with auto-match by alt text or filename', cells: [true, true, true, true] },
+  { feature: 'Sold-out styles: dim, strike through or hide', cells: [true, true, true, true] },
+  { feature: 'Inventory shown on swatches', cells: [true, true, true, true] },
+  { feature: 'One card per variant on collection pages', cells: [true, true, true, true] },
+  { feature: 'Auto-group rules by title, tag or metafield', cells: [true, true, true, true] },
+  { feature: 'CSV import and export', cells: [true, true, true, true] },
+  { feature: 'Health check', cells: [true, true, true, true] },
+  { feature: 'Swatch shape, size and placement settings', cells: [true, true, true, true] },
+  { feature: 'Admin in 6 languages', cells: [true, true, true, true] },
+  { feature: 'Live chat support in the app', cells: [true, true, true, true] },
+]
+
+const faqs = [
+  {
+    q: 'Do I get a free trial?',
+    a: (
+      <p>
+        Yes. Starter, Growth and Pro each start with a <Bold>7-day free trial</Bold>, and Shopify
+        does not charge you until it ends. A store gets one trial: once it has subscribed to a paid
+        plan, later subscriptions, plan switches and reinstalls start without another trial. The Free
+        plan needs no trial.
+      </p>
+    ),
+  },
+  {
+    q: 'Does the Free plan expire?',
+    a: 'No. Free is a plan, not a trial. It has no end date and every feature, with up to 10 live groups.',
+  },
+  {
+    q: 'What happens when I reach my plan limit?',
+    a: 'You cannot create or resume another live group until you upgrade or free a slot by pausing or deleting a group. Groups that are already live keep working and keep showing their swatches.',
+  },
+  {
+    q: 'What happens if I downgrade?',
+    a: 'A move to a lower paid plan takes effect at your next billing cycle, so you keep what you already paid for. When your group count is above the new limit, your most recently edited groups stay live up to the limit and the rest are paused, with their swatches hidden. Nothing is deleted, paused groups stay editable, and you can resume them later up to your limit.',
+  },
+  {
+    q: 'Can I cancel at any time?',
+    a: 'Yes. Cancel from Plans & billing in the app. You move to the Free plan straight away and Shopify credits the unused part of your billing period. Your groups, swatches, variant images and settings are kept, and the groups above the Free limit are paused.',
+  },
+  {
+    q: 'How do upgrades work?',
+    a: 'Upgrades apply immediately and keep your groups as they are. Switching from one paid plan to another never starts a second trial. If you had groups paused after an earlier downgrade, resume the ones you want, up to your new limit.',
+  },
+  {
+    q: 'How am I billed, and in which currency?',
+    a: 'Charges go through Shopify’s Billing API and appear on your regular Shopify bill. Plan prices are set in US dollars and renew every 30 days. There are no usage fees and no revenue share, and Combined Listings never sees your card.',
+  },
+  {
+    q: 'Is there a yearly plan, and is support different by plan?',
+    a: 'There is no yearly plan: every paid plan is billed every 30 days. Support is the same live chat in the app for every plan, Free included, and you can also email us.',
+  },
+]
+
+const Mark = ({ value }: { value: Cell }) =>
+  typeof value === 'string' ? (
+    value
+  ) : value ? (
+    <>
+      <CheckIcon aria-hidden className="mx-auto size-4" />
+      <span className="sr-only">Included</span>
+    </>
+  ) : (
+    <>
+      <span aria-hidden>&ndash;</span>
+      <span className="sr-only">Not included</span>
+    </>
+  )
 
 const CombinedListingsPricingPage = () => (
   <>
@@ -67,7 +156,7 @@ const CombinedListingsPricingPage = () => (
 
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
           Every swatch, gallery and collection feature is on every plan, including Free. Plans
-          differ only in how many groups you can create, and are billed monthly through Shopify.
+          differ only in how many groups you can create, and are billed every 30 days through Shopify.
         </p>
       </div>
     </section>
@@ -80,16 +169,9 @@ const CombinedListingsPricingPage = () => (
         lead="The free plan is a real plan, not a trial — up to 10 groups with every feature, indefinitely."
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {plans.map(({ name, price, cadence, features, featured }) => (
-            <Card key={name} className={cn('p-6', featured && 'ring-1 ring-ring')}>
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="text-base font-semibold">{name}</h3>
-                {featured && (
-                  <span className="rounded-full bg-primary px-2.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wide text-primary-foreground">
-                    Most popular
-                  </span>
-                )}
-              </div>
+          {plans.map(({ name, price, cadence, features }) => (
+            <Card key={name} className="p-6">
+              <h3 className="text-base font-semibold">{name}</h3>
               <p className="mt-3 flex items-baseline gap-1.5">
                 <span className="text-2xl font-bold tracking-tight">{price}</span>
                 <span className="text-sm text-muted-foreground">{cadence}</span>
@@ -104,6 +186,45 @@ const CombinedListingsPricingPage = () => (
               </ul>
             </Card>
           ))}
+        </div>
+      </Section>
+
+      <Section
+        id="compare"
+        eyebrow="Compare plans"
+        title="Every plan, side by side"
+        lead="Only the number of live groups, the price and the trial change between plans."
+      >
+        <div className="overflow-x-auto rounded-xl border">
+          <table className="w-full min-w-xl text-left text-sm">
+            <caption className="sr-only">Combined Listings plans compared</caption>
+            <thead className="bg-muted/60">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold">
+                  Feature
+                </th>
+                {plans.map(({ name }) => (
+                  <th key={name} scope="col" className="px-4 py-3 text-center font-semibold">
+                    {name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y">
+              {compareRows.map(({ feature, cells }) => (
+                <tr key={feature}>
+                  <th scope="row" className="px-4 py-3 font-medium text-foreground">
+                    {feature}
+                  </th>
+                  {cells.map((cell, idx) => (
+                    <td key={plans[idx].name} className="px-4 py-3 text-center text-muted-foreground">
+                      <Mark value={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Section>
 
@@ -136,13 +257,17 @@ const CombinedListingsPricingPage = () => (
         lead="Changing plans never deletes anything."
       >
         <Callout title="What happens when you downgrade or cancel">
-          Moving to a lower paid plan takes effect at your next billing cycle. Cancelling moves
+          Moving to a lower paid plan takes effect at your next billing cycle. Canceling moves
           you to Free straight away and Shopify credits the unused part of the period. When the
           new limit is lower than your group count, your most recently edited groups stay live up
           to that limit (10 on Free) and the rest are paused, with their swatches hidden. Nothing
           is deleted and paused groups stay editable. Upgrading doesn&rsquo;t turn them back on:
           you resume the ones you want.
         </Callout>
+      </Section>
+
+      <Section id="questions" eyebrow="Pricing questions" title="Questions about plans and billing">
+        <FaqList items={faqs} />
       </Section>
 
       <section className="border-t pt-14 text-center">

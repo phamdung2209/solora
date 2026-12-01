@@ -39,7 +39,7 @@ const PrivacyHubPage = () => {
         <HubItem
           href="/combined-listings/privacy"
           title="Combined Listings"
-          description="Combined listings & colour swatches"
+          description="Combined listings & color swatches"
         />
       </div>
     </LegalShell>

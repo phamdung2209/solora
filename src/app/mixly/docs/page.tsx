@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { FaqList } from '@/app/mixly/faq'
+import { plans } from '@/app/mixly/plans'
 import { Callout, Section } from '@/components/docs-shell'
 import { Figure } from '@/components/figure'
 import {
@@ -11,7 +13,6 @@ import {
   CartIcon,
   ChartIcon,
   CheckIcon,
-  ChevronDownIcon,
   LayersIcon,
   LifeBuoyIcon,
   MailIcon,
@@ -43,13 +44,19 @@ const chapters = [
   { id: 'discounts', label: 'Discount modes' },
   { id: 'setup', label: 'Turn it on in your theme' },
   { id: 'first-bundle', label: 'Create your first bundle' },
+  { id: 'examples', label: 'Worked examples' },
+  { id: 'scheduling', label: 'Schedule a bundle' },
   { id: 'storefront', label: 'Where shoppers see it' },
   { id: 'priority', label: 'When bundles overlap' },
   { id: 'stacking', label: 'Other discounts' },
-  { id: 'plans', label: 'Free vs Pro' },
+  { id: 'compatibility', label: 'Themes, currencies, languages' },
+  { id: 'plans', label: 'Plans & billing' },
+  { id: 'limits', label: 'Limits at a glance' },
   { id: 'analytics', label: 'Reading your analytics' },
   { id: 'health', label: 'Store health' },
   { id: 'troubleshooting', label: 'Discount not applying?' },
+  { id: 'uninstall', label: 'Uninstall and reinstall' },
+  { id: 'help', label: 'Get help' },
 ]
 
 const highlights = [
@@ -136,7 +143,7 @@ const setupPaths = [
     icon: SlidersIcon,
     badge: 'Recommended',
     title: 'Turn on the Mixly app embed',
-    note: 'One switch, every theme — Dawn, Horizon, older themes and heavily customised builds alike.',
+    note: 'One switch, every theme — Dawn, Horizon, older themes and heavily customized builds alike.',
     steps: [
       'On your Mixly home screen, click Turn on in theme editor. The theme editor opens on App embeds with Mixly already switched on.',
       'Click Save. Bundles now show right after the Add to cart form on product pages, and after the cart form on the cart page (not in a header, cart drawer or cart notification pop-up).',
@@ -282,32 +289,135 @@ const stackingSettings: { label: string; state: 'On' | 'Off'; text: string }[] =
   },
 ]
 
-const plans = [
+const examples = [
   {
-    name: 'Free',
-    price: '$0',
-    cadence: 'forever',
-    features: [
-      '3 active bundles',
-      'Frequently Bought Together or Buy X Get Y bundles',
-      'Storefront widgets on product and cart',
-      'Automatic checkout discounts',
+    title: 'Weekend set, a fixed set at a percentage off',
+    fields: [
+      ['Name', 'Weekend set'],
+      ['Type', 'Frequently Bought Together'],
+      ['Products', 'Classic Tee, Canvas Tote and Sticker Pack, quantity 1 each'],
+      ['Discount mode', 'Percentage off'],
+      ['Value', '15'],
+      ['Status', 'Active'],
     ],
-    featured: false,
+    result: 'The three products come to $64.00, so a cart holding all three pays $54.40 and the checkout shows a Weekend set line.',
   },
   {
-    name: 'Pro',
-    price: '$12.99',
-    cadence: 'per month, or $129/yr',
-    features: [
-      'Unlimited active bundles',
-      'All three bundle types',
-      'Bundle analytics',
-      'Priority support',
-      '7-day free trial',
+    title: 'Pick any 3, a pick-your-own combination (Pro)',
+    fields: [
+      ['Name', 'Pick any 3 shirts'],
+      ['Type', 'Build Your Own'],
+      ['Eligible products', 'Each shirt you want to include, quantity 1'],
+      ['Minimum items', '3'],
+      ['Discount mode', 'Percentage off'],
+      ['Value', '20'],
     ],
-    featured: true,
+    result: 'The product page block counts how many more products are needed and offers Go to cart once the offer is unlocked.',
   },
+  {
+    title: 'Buy a jacket, get a hat free',
+    fields: [
+      ['Name', 'Jacket and hat'],
+      ['Type', 'BOGO'],
+      ['Customer buys', 'Jacket, quantity 1'],
+      ['Customer gets', 'Hat, quantity 1'],
+      ['Discount mode', 'Percentage off'],
+      ['Value', '100'],
+    ],
+    result: 'A percentage on a BOGO applies to the Customer gets side, so 100 makes the hat free. Use a lower value for a discounted hat.',
+  },
+  {
+    title: 'Three products for one price',
+    fields: [
+      ['Name', 'Starter trio'],
+      ['Type', 'Frequently Bought Together'],
+      ['Products', 'Three products that normally come to $72, quantity 1 each'],
+      ['Discount mode', 'Fixed bundle price'],
+      ['Value', '59'],
+    ],
+    result: 'The shopper pays $59 for all three, a saving of $13. The value is the total, not a per-item price.',
+  },
+]
+
+const scheduleFacts = [
+  'Open the bundle and go to step 5, Schedule. Set a start date, an end date, or both.',
+  'Dates use your store timezone. A bundle runs from the start of its first day through the end of its last day.',
+  'Leave Starts empty to start as soon as the bundle is active. Leave Ends empty to run until you pause it.',
+  'The end date must be on or after the start date. A schedule that has already ended is flagged when you save.',
+  'The bundles list shows Scheduled before the start date and Ended after the end date. The Active switch wins: a paused bundle inside its window reads Paused.',
+  'Scheduling is a Pro feature. On Free the dates are kept, but the bundle cannot run until you upgrade or remove the schedule.',
+]
+
+const compatibility = [
+  {
+    icon: LayersIcon,
+    title: 'Themes and the app embed',
+    text: 'Switch on the Mixly app embed and bundles show on product and cart pages. On an Online Store 2.0 theme you can place the Mixly bundle offer block yourself, and the Placement settings accept a CSS selector for other layouts.',
+  },
+  {
+    icon: CartIcon,
+    title: 'Cart drawers',
+    text: 'The cart bundle block shows on the cart page only, not in a slide-out drawer or cart notification. The product page offer and the checkout discount still work.',
+  },
+  {
+    icon: ChartIcon,
+    title: 'Currencies and Markets',
+    text: 'Percentage bundles work in every currency. Fixed amount off and fixed bundle price are money values, so they show and apply only when the cart currency matches the currency your store prices bundles in.',
+  },
+  {
+    icon: MailIcon,
+    title: 'Languages',
+    text: 'The Mixly admin is available in English, French, German, Japanese, Portuguese (Brazil) and Spanish. Choose the admin language under Settings, or match your Shopify Admin language. The storefront widget’s automatic text also covers Vietnamese and follows your storefront’s language; other languages show in English.',
+  },
+  {
+    icon: BoltIcon,
+    title: 'Shopify POS',
+    text: 'Mixly has no Shopify POS extension and POS is not a supported sales channel. It is built for your online store.',
+  },
+  {
+    icon: SlidersIcon,
+    title: 'Other discounts and apps',
+    text: 'Bundle discounts combine with product, order and shipping discounts by default; each can be switched off in Settings. See the stacking section above, including the note for Tierly.',
+  },
+]
+
+const planSteps = [
+  {
+    title: 'Upgrade',
+    text: 'Open Plans & billing in the Mixly admin and choose Start free trial, or Subscribe if your store has subscribed before. Shopify shows the charge for approval and Pro starts once you approve.',
+  },
+  {
+    title: 'Switch monthly and yearly',
+    text: 'Choose Switch to yearly or Switch to monthly on the same page. The switch takes effect on your next billing date, so you are never charged twice for one period.',
+  },
+  {
+    title: 'Downgrade to Free',
+    text: 'Click Cancel plan and confirm Downgrade to Free. Pro ends immediately and Shopify credits the unused part of the period. You tick which bundles stay on, up to three; the rest pause and are never deleted.',
+  },
+]
+
+const limits = [
+  ['Active bundles', 'Free: 3. Pro: unlimited.'],
+  ['Items per bundle', '40'],
+  ['Item quantity', 'A whole number of 1 or more'],
+  ['Build Your Own minimum items', '2 or more'],
+  ['Percentage discount', 'Up to 100'],
+  ['Bundle types on Free', 'Frequently Bought Together and BOGO'],
+  ['Scheduling and analytics', 'Pro only'],
+  ['Analytics windows', '7, 30 or 90 days'],
+  ['Offers in the cart block', '1 to 3, two by default'],
+  ['Free trial', '7 days, once per store'],
+  ['Languages', 'Six'],
+  ['Cart drawers and Shopify POS', 'Not supported'],
+]
+
+const uninstallFacts = [
+  'Bundle discounts stop applying immediately, because the Shopify Function is removed with the app, and the storefront widgets stop rendering.',
+  'Mixly drops its saved store sessions as soon as Shopify reports the uninstall.',
+  'Your bundles, settings and statistics are kept until Shopify sends its store-erasure request, then they are deleted. The privacy policy has the details.',
+  'A store that comes back starts on the Free plan until it subscribes again.',
+  'The free trial is once per store, so reinstalling does not start a new one.',
+  'Paused bundles from a downgrade stay paused after a reinstall. Turn on the ones you want.',
 ]
 
 const faqs: { q: string; a: ReactNode }[] = [
@@ -338,6 +448,34 @@ const faqs: { q: string; a: ReactNode }[] = [
   {
     q: 'My theme uses a cart drawer instead of a cart page',
     a: 'The cart bundle block is a theme app block enabled on the Cart page template only, so a slide-out drawer will not show it. Everything else is unaffected: the product-page block still renders and the discount still applies at checkout. Shoppers who navigate to /cart directly will see it.',
+  },
+  {
+    q: 'I cannot turn on a bundle on the Free plan',
+    a: 'Free runs up to 3 active bundles, and only Frequently Bought Together or BOGO without a schedule. Past that, Mixly shows: Free shops can run up to 3 active bundles. Upgrade to activate more. A new bundle created while you are at the limit is saved as paused. Pause or delete another bundle, or upgrade to Pro.',
+  },
+  {
+    q: 'My bundle says Scheduled or Ended',
+    a: 'Scheduled means its start date has not arrived yet; Ended means its end date has passed. Dates use your store timezone and a bundle runs through the end of its last day. Edit step 5, Schedule, to change the dates or remove them.',
+  },
+  {
+    q: 'A fixed-amount bundle does not show for some shoppers',
+    a: 'Fixed amount off and fixed bundle price only apply in the currency your bundles are priced in. A shopper checking out in another currency does not see them, and the checkout Function does not apply them. Switch the bundle to a percentage to work in every currency.',
+  },
+  {
+    q: 'My bundles were paused after I canceled Pro',
+    a: 'Moving to Free pauses Build Your Own and scheduled bundles and any beyond the three that stay on. Nothing is deleted. Your home screen names the paused bundles, and upgrading does not switch them back on, so turn on the ones you want from Product bundles.',
+  },
+  {
+    q: 'Two bundles contain the same product. Which one applies?',
+    a: 'Mixly tries live bundles in the order shown in the Order column, and when two would discount by the same amount the one higher up takes the units. Use Check a product on the bundles list to see every live bundle for a product and which is tried first.',
+  },
+  {
+    q: 'The widget text is not in the language of my shoppers',
+    a: 'The storefront widget is translated into English, French, German, Japanese, Portuguese (Brazil), Spanish and Vietnamese and follows the language your storefront is showing. In any other language it shows in English. Your own bundle names and headings are shown exactly as you wrote them.',
+  },
+  {
+    q: 'I cannot see analytics',
+    a: 'Analytics is a Pro feature. On Free the panel is locked, your data keeps accumulating, and it appears as soon as you upgrade.',
   },
   {
     q: 'What happens to my bundles if I uninstall Mixly?',
@@ -390,7 +528,7 @@ const MixlyDocsPage = () => (
         </div>
 
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          A Mixly bundle is a rule, not a product. Nothing is created in your catalogue, no SKU is
+          A Mixly bundle is a rule, not a product. Nothing is created in your catalog, no SKU is
           added, and the price on your product page never changes — Shopify applies the saving at
           checkout the moment a cart qualifies. Everything below follows from that.
         </p>
@@ -698,6 +836,46 @@ const MixlyDocsPage = () => (
         </Section>
 
         <Section
+          id="examples"
+          eyebrow="Bundles"
+          title="Worked examples"
+          lead="Four bundles with the exact values to enter, so you can copy the shape and swap in your own products."
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            {examples.map(({ title, fields, result }) => (
+              <Card key={title} className="flex flex-col p-6">
+                <h3 className="text-base font-semibold">{title}</h3>
+                <dl className="mt-4 divide-y border-y text-sm">
+                  {fields.map(([label, value]) => (
+                    <div key={label} className="grid grid-cols-[8rem_1fr] gap-3 py-2">
+                      <dt className="font-medium text-foreground">{label}</dt>
+                      <dd className="text-muted-foreground">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{result}</p>
+              </Card>
+            ))}
+          </div>
+        </Section>
+
+        <Section
+          id="scheduling"
+          eyebrow="Bundles"
+          title="Schedule a bundle"
+          lead="Run a bundle between two dates, for a sale or a season. Available on Pro."
+        >
+          <ul className="space-y-2.5 text-sm">
+            {scheduleFacts.map((fact) => (
+              <li key={fact} className="flex gap-2.5">
+                <CheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                <span className="text-muted-foreground">{fact}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section
           id="storefront"
           eyebrow="Storefront"
           title="Where shoppers see it"
@@ -756,10 +934,10 @@ const MixlyDocsPage = () => (
                 Look and wording are set on the app blocks in the theme editor. With only the
                 app embed on, the widget uses the default look and texts translated automatically
                 into your store&rsquo;s language. Every Mixly block carries the same settings: an{' '}
-                <strong className="font-semibold text-foreground">accent colour</strong>, a{' '}
+                <strong className="font-semibold text-foreground">accent color</strong>, a{' '}
                 <strong className="font-semibold text-foreground">corner radius</strong> from 0 to
                 24px, and switches for product images and the cart-progress line. Mixly picks a
-                readable text colour against whichever accent you choose, so a dark brand colour
+                readable text color against whichever accent you choose, so a dark brand color
                 does not leave you with unreadable buttons.
               </p>
               <p>
@@ -915,21 +1093,35 @@ const MixlyDocsPage = () => (
         </Section>
 
         <Section
+          id="compatibility"
+          eyebrow="Compatibility"
+          title="Themes, currencies, languages and POS"
+          lead="What Mixly works with, and what it does not."
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            {compatibility.map(({ icon: Icon, title, text }) => (
+              <Card key={title} className="p-6">
+                <span className="inline-grid size-9 place-items-center rounded-lg border bg-muted text-foreground">
+                  <Icon className="size-4.5" />
+                </span>
+                <h3 className="mt-4 text-base font-semibold">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </Card>
+            ))}
+          </div>
+        </Section>
+
+        <Section
           id="plans"
           eyebrow="Billing"
-          title="Free vs Pro"
+          title="Plans &amp; billing"
           lead="The free plan is a real plan, not a trial — up to three active Frequently Bought Together or Buy X Get Y bundles run indefinitely, with the storefront widgets and the automatic checkout discount included."
         >
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             {plans.map(({ name, price, cadence, features, featured }) => (
               <Card key={name} className={cn('p-6', featured && 'ring-1 ring-ring')}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-base font-semibold">{name}</h3>{' '}
-                  {featured && (
-                    <span className="rounded-full bg-primary px-2.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wide text-primary-foreground">
-                      Most complete
-                    </span>
-                  )}
                 </div>
                 <p className="mt-3 flex items-baseline gap-1.5">
                   <span className="text-2xl font-bold tracking-tight">{price}</span>{' '}
@@ -946,6 +1138,15 @@ const MixlyDocsPage = () => (
               </Card>
             ))}
           </div>
+
+          <ol className="mt-6 grid gap-4 md:grid-cols-3">
+            {planSteps.map(({ title, text }) => (
+              <li key={title} className="rounded-lg border bg-muted/40 p-4">
+                <h3 className="text-sm font-semibold">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ol>
 
           <div className="mt-4">
             <Callout title="Downgrading never deletes anything">
@@ -965,6 +1166,39 @@ const MixlyDocsPage = () => (
             </Link>
             .
           </p>
+        </Section>
+
+        <Section
+          id="limits"
+          eyebrow="Reference"
+          title="Limits at a glance"
+          lead="The numbers that decide what a bundle can do."
+        >
+          <div className="overflow-x-auto rounded-xl border bg-card">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">Mixly limits</caption>
+              <thead className="border-b bg-muted/40">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Limit
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Value
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {limits.map(([label, value]) => (
+                  <tr key={label}>
+                    <th scope="row" className="px-4 py-3 font-medium text-foreground">
+                      {label}
+                    </th>
+                    <td className="px-4 py-3 text-muted-foreground">{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Section>
 
         <Section
@@ -1046,19 +1280,9 @@ const MixlyDocsPage = () => (
           id="troubleshooting"
           eyebrow="Troubleshooting"
           title="Common questions"
-          lead="Nearly every support ticket we see is one of these."
+          lead="Answers to common setup questions."
         >
-          <div className="divide-y rounded-xl border bg-card">
-            {faqs.map(({ q, a }) => (
-              <details key={q} className="group px-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-                  {q}
-                  <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="pb-4 pr-8 text-sm leading-relaxed text-muted-foreground">{a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList items={faqs} />
 
           <Figure
             className="mt-8"
@@ -1070,7 +1294,30 @@ const MixlyDocsPage = () => (
           />
         </Section>
 
-        <section className="border-t pt-14">
+        <Section
+          id="uninstall"
+          eyebrow="Account"
+          title="Uninstall and reinstall"
+          lead="What happens when you remove Mixly, and when you come back."
+        >
+          <ul className="space-y-2.5 text-sm">
+            {uninstallFacts.map((fact) => (
+              <li key={fact} className="flex gap-2.5">
+                <CheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                <span className="text-muted-foreground">{fact}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            See the{' '}
+            <Link href="/mixly/privacy" className="font-medium text-foreground underline">
+              privacy policy
+            </Link>{' '}
+            for exactly what is removed and when.
+          </p>
+        </Section>
+
+        <section id="help" className="scroll-mt-24 border-t pt-14">
           <Card className="p-8 text-center md:p-12">
             <span className="inline-grid size-11 place-items-center rounded-xl border bg-muted text-foreground">
               <LifeBuoyIcon className="size-5" />
@@ -1079,12 +1326,13 @@ const MixlyDocsPage = () => (
               Still stuck? Talk to a human.
             </h2>
             <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-muted-foreground">
-              Mixly is built by a small team at {siteConfig.legalEntity}. Send us your store domain
-              and what you expected to happen, and we will look at the actual bundle.
+              Mixly is built by a small team at {siteConfig.legalEntity}. Use Chat with us inside the
+              Mixly admin, the same live chat on every plan, or email us your store domain and what
+              you expected to happen, and we will look at the actual bundle.
             </p>
             <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-muted-foreground">
               If what you need is a feature rather than a fix, Mixly has a{' '}
-              <strong className="font-semibold text-foreground">Feature Requests</strong> board
+              <strong className="font-semibold text-foreground">Feature requests</strong> board
               built into the app — post your idea or vote on someone else&rsquo;s, and the ones
               merchants want most are what we build next.
             </p>

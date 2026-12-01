@@ -59,13 +59,13 @@ const features = [
 const apps = [
   {
     name: 'Tierly',
-    tagline: 'Buy-more-save-more pricing that lifts average order value.',
+    tagline: 'Quantity breaks that show shoppers what they save and apply at checkout, with no discount codes.',
     mark: '◆',
     icon: '/solora-tierly.webp',
     status: 'live',
     pricing: 'Free: 3 active offers · Pro: $9.99/mo or $99/yr',
     description:
-      'Automatic quantity breaks and tiered pricing — applied at checkout, no code. Lifts average order value.',
+      'Automatic quantity breaks and tiered pricing — applied at checkout, no code.',
     links: [
       { href: 'https://apps.shopify.com/solora-tierly', label: 'Install on Shopify' },
       { href: '/tierly/docs', label: 'Documentation' },
@@ -91,13 +91,13 @@ const apps = [
   },
   {
     name: 'Combined Listings',
-    tagline: 'Colour swatches that link separate products into one listing.',
+    tagline: 'Color swatches that link separate products into one listing.',
     mark: '◇',
     icon: '/solora-combined-listings.png',
     status: 'live',
     pricing: 'Free: 10 groups · paid plans from $9.99/mo',
     description:
-      "Link separate products into one combined listing with colour and image swatches on product, collection and search pages — without changing your products' titles, variants, images or prices.",
+      "Link separate products into one combined listing with color and image swatches on product, collection and search pages — without changing your products' titles, variants, images or prices.",
     links: [
       { href: 'https://apps.shopify.com/solora-combined-listings', label: 'Install on Shopify' },
       { href: '/combined-listings/docs', label: 'Documentation' },
@@ -119,12 +119,12 @@ const HomePage = () => {
               Shopify apps studio
             </span>
             <h1 className="mt-6 text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Sell more per order, automatically
+              Smarter offers for your Shopify store
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              Solora builds focused, reliable apps for Shopify merchants. Tierly applies
-              quantity breaks at checkout; Mixly discounts product bundles without creating a
-              single new SKU. Simple, fast, and privacy-first.
+              Solora builds focused, reliable apps for Shopify merchants. Tierly adds
+              quantity breaks, Mixly adds product bundles, and Combined Listings links separate
+              products with color swatches. Simple, fast, and privacy-first.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -219,7 +219,7 @@ const HomePage = () => {
               Focused tools for growing Shopify stores. More on the way.
             </p>
           </div>
-          <div className="mt-14 grid gap-4 md:grid-cols-2">
+          <div className="mt-14 grid gap-4 lg:grid-cols-3">
             {apps.map((app) => (
               <Card key={app.name} className="flex flex-col p-7">
                 <div className="flex items-center gap-4">
@@ -303,7 +303,7 @@ const HomePage = () => {
         <div className="mx-auto max-w-6xl px-6 py-20">
           <Card className="p-10 text-center md:p-14">
             <h2 className="mx-auto max-w-xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-              Ready to lift your average order value?
+              Ready to set up your first offer?
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-lg text-muted-foreground">
               Have a question or want early access to what we&rsquo;re building? We&rsquo;d
