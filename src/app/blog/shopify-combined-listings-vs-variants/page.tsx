@@ -100,7 +100,7 @@ const PostPage = () => (
       browsing feel of variants; you keep the freedom of separate products.
     </p>
     <p>
-      Shopify has its own Combined Listings app, aimed at Shopify Plus merchants. Other approaches exist for stores that
+      Shopify has its own Combined Listings app, available only on the Plus and enterprise plans. Other approaches exist for stores that
       want the same idea on any plan, including swatch apps that link ordinary products together.
     </p>
 

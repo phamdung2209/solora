@@ -37,8 +37,10 @@ const PostPage = () => (
     <p>
       The limits show up when you want more than that. A ladder with three or four levels means several separate discounts, and you
       have to manage how they interact. Nothing appears on the product page, so shoppers only find out about the deal in the cart. And
-      Shopify’s built-in volume pricing and quantity rules belong to its B2B catalogs, which are meant for wholesale customers rather
-      than for every shopper on your storefront.
+      Shopify’s built-in volume pricing and quantity rules belong to its B2B catalogs, available on the Basic plan and up, which are
+      meant for wholesale customers rather than for every shopper on your storefront. Our{' '}
+      <Link href="/blog/bulk-discount-wholesale-pricing-shopify">guide to bulk and wholesale pricing</Link> explains when B2B is the
+      better fit.
     </p>
     <p>
       If one threshold on a few products is enough, use the native discount and stop here. If not, read on. Not sure whether you want

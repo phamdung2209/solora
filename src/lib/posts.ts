@@ -41,6 +41,27 @@ export const posts = [
       'Link separate color products into one swatch row on Shopify: setup steps, what to check, and how Shopify handles it natively.',
     date: 'November 30, 2026',
   },
+  {
+    slug: 'bulk-discount-wholesale-pricing-shopify',
+    title: 'How to offer bulk discounts and wholesale pricing on Shopify without Plus',
+    description:
+      'Give every shopper a lower price per unit for buying in bulk: what Shopify does natively, where B2B fits, and how to set up a bulk price ladder.',
+    date: 'December 2, 2026',
+  },
+  {
+    slug: 'shopify-buy-x-get-y-discount',
+    title: 'Buy X Get Y on Shopify: the built-in discount and when you need more',
+    description:
+      'How Shopify’s native Buy X Get Y discount works, how to set it up, where it falls short, and how to show a BOGO offer on the product page.',
+    date: 'December 2, 2026',
+  },
+  {
+    slug: 'variant-swatches-shopify',
+    title: 'Variant swatches on Shopify: color swatches for variants and separate products',
+    description:
+      'How color swatches work on Shopify for the variants of one product, how to show them across separate products, and what your theme needs.',
+    date: 'December 2, 2026',
+  },
 ] as const
 
 export type PostSlug = (typeof posts)[number]['slug']

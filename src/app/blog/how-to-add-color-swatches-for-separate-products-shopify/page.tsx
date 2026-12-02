@@ -30,13 +30,15 @@ const PostPage = () => (
 
     <h2>What Shopify does on its own</h2>
     <p>
-      If you keep every color as a variant of one product, most themes can already show the color option as swatches. That is the
-      simplest route, and for many stores it is the right one.
+      If you keep every color as a variant of one product, Shopify can show the color option as swatches once it is connected to the
+      color category metafield and your theme supports swatches. That is the simplest route, and for many stores it is the right one.
+      Our{' '}
+      <Link href="/blog/variant-swatches-shopify">guide to variant swatches</Link> covers that setup.
     </p>
     <p>
       Some stores choose a separate product per color instead, so each color has its own page address, photos, description and
-      reviews. Then the swatches have nothing to connect. Shopify’s own Combined Listings app is aimed at that case, but it has been
-      limited to Shopify Plus stores, so check whether it is open to your plan. If it is not, an app is the way to go. Our article on{' '}
+      reviews. Then the swatches have nothing to connect. Shopify’s own Combined Listings app is aimed at that case, but it is
+      available only on the Plus and enterprise plans. On any other plan, an app is the way to go. Our article on{' '}
       <Link href="/blog/shopify-combined-listings-vs-variants">variants or separate products</Link> weighs the two models if you have
       not settled on one.
     </p>
@@ -69,7 +71,7 @@ const PostPage = () => (
     <h2>Step 2: Create a group</h2>
     <ol>
       <li>
-        Open <strong>Groups</strong> and click <strong>Create group</strong>.
+        Open <strong>Product groups</strong> and click <strong>Create group</strong>.
       </li>
       <li>
         Enter a <strong>Title</strong>. The handle fills in by itself, and <strong>Option name</strong> starts as Color. Change it if

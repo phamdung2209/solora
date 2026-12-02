@@ -84,7 +84,7 @@ const setupSteps: ReactNode[] = [
 
 const firstGroupSteps: ReactNode[] = [
   <>
-    Open Groups and click <strong className="font-semibold text-foreground">Create group</strong>.
+    Open Product groups and click <strong className="font-semibold text-foreground">Create group</strong>.
   </>,
   <>
     Enter a <strong className="font-semibold text-foreground">Title</strong>. The{' '}
