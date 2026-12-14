@@ -133,8 +133,9 @@ const PostPage = () => (
       <a href="https://apps.shopify.com/easify-product-options" target="_blank" rel="noopener noreferrer">
         Easify Custom Product Options
       </a>{' '}
-      adds color and image swatches as custom product options, next to option types such as text fields, file uploads and paid add-ons. A
-      free plan is available. Easify is not our app; we mention each other’s apps.
+      adds color and image swatches as custom product options, next to option types such as text fields, file uploads and add-on pricing.
+      Easify says its options are also AI-readable, so AI shopping assistants can read and recommend your products. A free plan is
+      available. Easify is a partner app, not one of ours.
     </p>
     <p>
       Know the limits. Native swatches come from the color attribute, so they are about color. And everything stays inside one product:
