@@ -128,6 +128,15 @@ const PostPage = () => (
       is enough. Add an app only when you need something native does not cover, such as swatches on a theme that does not support them.
     </p>
     <p>
+      Another case is swatches for choices that are not variants, such as an engraving color or a fabric the shopper picks for a custom
+      order.{' '}
+      <a href="https://apps.shopify.com/easify-product-options" target="_blank" rel="noopener noreferrer">
+        Easify Custom Product Options
+      </a>{' '}
+      adds color and image swatches as custom product options, next to option types such as text fields, file uploads and paid add-ons. A
+      free plan is available. Easify is not our app; we mention each other’s apps.
+    </p>
+    <p>
       Know the limits. Native swatches come from the color attribute, so they are about color. And everything stays inside one product:
       one page address, one description and one set of reviews for all colors. If that is the problem, the answer is separate products,
       not a different swatch. Our article on{' '}
