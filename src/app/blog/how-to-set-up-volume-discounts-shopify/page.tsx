@@ -71,8 +71,8 @@ const PostPage = () => (
     </p>
     <p>
       That one switch works on any theme. The price table appears above the Add to cart button on product pages, and an optional upsell
-      appears in the cart. If it lands in the wrong place, Tierly’s Settings has a Placement option where you can enter a selector for
-      your theme.
+      appears in the cart. If it lands in the wrong place, open Settings → Placement in Tierly and click <strong>Pick on store</strong>: click the spot on your store, choose Above, Below,
+      Inside top or Inside bottom, save there, then press Save in the app. If the app block is on the page, the block decides and Placement is ignored.
     </p>
 
     <h2>Step 2: Create the offer</h2>

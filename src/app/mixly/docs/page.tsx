@@ -147,7 +147,7 @@ const setupPaths = [
     steps: [
       'On your Mixly home screen, click Turn on in theme editor. The theme editor opens on App embeds with Mixly already switched on.',
       'Click Save. Bundles now show right after the Add to cart form on product pages, and after the cart form on the cart page (not in a header, cart drawer or cart notification pop-up).',
-      'If it lands in the wrong place, open Settings → Placement (advanced) in Mixly and enter a Product page selector (for example .product-form) or a Cart page selector (for example .cart__footer).',
+      'If it lands in the wrong place, open Settings → Placement in Mixly and click Pick on store for the product page or cart page. Your store opens: click the spot, choose Above, Below, Inside top or Inside bottom, save there, then press Save in Mixly. Or choose Ask us to set it to open chat.',
       'To hide Mixly from your store, switch the embed off and save. Pause a bundle in Mixly to stop its discount too.',
     ],
   },
@@ -352,7 +352,7 @@ const compatibility = [
   {
     icon: LayersIcon,
     title: 'Themes and the app embed',
-    text: 'Switch on the Mixly app embed and bundles show on product and cart pages. On an Online Store 2.0 theme you can place the Mixly bundle offer block yourself, and the Placement settings accept a CSS selector for other layouts.',
+    text: 'Switch on the Mixly app embed and bundles show on product and cart pages. On an Online Store 2.0 theme you can place the Mixly bundle offer block yourself, and Settings → Placement lets you pick the spot on your store with Pick on store. If the block is on the page, the block decides and Placement is ignored.',
   },
   {
     icon: CartIcon,

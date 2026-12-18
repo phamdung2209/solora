@@ -115,7 +115,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'The row appears but in an odd spot.',
-    a: 'Add the app block to your product template and drag it where you want it. If the block is on the page, the Product page selector under Storefront design → Placement (advanced) is ignored; without the block, set that selector instead.',
+    a: 'Open Storefront design → Placement, click Pick on store, click the spot on your store, choose Above, Below, Inside top or Inside bottom and save there, then press Save in the app. Or add the app block to your product template and drag it where you want it; if the block is on the page, the block decides and Placement is ignored. Prefer us to do it? Choose Ask us to set it to open chat.',
   },
   {
     q: "Stock doesn't show on swatches.",
@@ -349,10 +349,8 @@ const CombinedListingsDocsPage = () => (
 
           <div className="mt-6">
             <Callout title="Swatch row in the wrong place?">
-              In the app, open Storefront design and enter a CSS selector in{' '}
-              <strong className="font-semibold text-foreground">Product page selector</strong> under
-              Placement (advanced).
-              The row is placed right after the first element that matches, unless the app block is on the page, in which case the block decides and the selector is ignored.
+              In the app, open Storefront design → Placement and click{' '}
+              <strong className="font-semibold text-foreground">Pick on store</strong>. Your store opens: click the spot, choose Above, Below, Inside top or Inside bottom, save there, then press Save in the app. If the app block is on the page, the block decides and Placement is ignored.
             </Callout>
           </div>
         </Section>
@@ -635,7 +633,7 @@ const CombinedListingsDocsPage = () => (
             Combined Listings finds the variant picker, gallery and product cards on its own; cards loaded later (filter, sort, load more) get swatches only on card layouts it recognizes. It
             has a profile for Dawn, places the row under the variant picker on Horizon, and falls
             back to the add-to-cart form on other themes. If the row lands somewhere odd, use{' '}
-            <strong className="font-semibold text-foreground">Product page selector</strong> (see
+            <strong className="font-semibold text-foreground">Pick on store</strong> under Storefront design → Placement (see
             Setup) or add the app block, or email us with your theme&rsquo;s name.
           </p>
         </Section>

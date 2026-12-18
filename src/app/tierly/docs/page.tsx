@@ -102,7 +102,7 @@ const setupPaths = [
         steps: [
             'On your Tierly dashboard, click Turn on Tierly. The theme editor opens on a product page, on App embeds, with Tierly already switched on.',
             'Click Save. The price table shows above the Add to cart button on product pages, and the cart upsell below your items on the cart page.',
-            'If it lands in the wrong place, open Settings → Placement (advanced) in Tierly and set the Product page and Cart page selectors — .product-form and .cart__footer are typical.',
+            'If it lands in the wrong place, open Settings → Placement in Tierly and click Pick on store for the product page or cart page. Your store opens: click the spot, choose Above, Below, Inside top or Inside bottom, save there, then press Save in Tierly. Or choose Ask us to set it to open chat.',
             'To hide Tierly from your store, switch the embed off and save. Pause an offer in Tierly to stop its discount too.',
         ],
     },
@@ -300,7 +300,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     },
     {
         q: 'The price table is in the wrong place',
-        a: 'Open Settings → Placement (advanced) and set the Product page and Cart page selectors, for example .product-form and .cart__footer. Or place the Tierly price table block yourself in the theme editor, and the embed steps aside on that page.',
+        a: 'Open Settings → Placement and click Pick on store for the product page or cart page: click the spot on your store, choose Above, Below, Inside top or Inside bottom, save there, then press Save in Tierly. Or place the Tierly price table block yourself in the theme editor; if the block is on the page, the block decides and Placement is ignored.',
     },
     {
         q: 'Analytics is locked or shows nothing for an offer',

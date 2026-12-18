@@ -64,7 +64,7 @@ const PostPage = () => (
     <p>
       Bundles now show after the Add to cart form on product pages and after the cart form on the cart page. If you want an exact spot,
       you can instead add the <strong>Mixly bundle offer</strong> block to your product template in the theme editor. If the offer lands
-      in the wrong place, Mixly’s Settings has a Placement option for a theme selector.
+      in the wrong place, open Settings → Placement in Mixly and click <strong>Pick on store</strong>: click the spot on your store, choose Above, Below, Inside top or Inside bottom, save there, then press Save in the app. If the block is on the page, the block decides and Placement is ignored.
     </p>
 
     <h2>Step 2: Create a Frequently Bought Together bundle</h2>

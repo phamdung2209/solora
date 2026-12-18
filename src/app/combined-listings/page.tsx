@@ -159,7 +159,7 @@ const faqs = [
   },
   {
     q: 'Will it work with my theme?',
-    a: 'Combined Listings finds the variant picker, gallery and product cards on its own. It has a profile for Dawn, places the row under the variant picker on Horizon, and falls back to the add-to-cart form on other themes. If the row lands in an odd spot, add the app block or enter a CSS selector in the app. It is built for the Online Store.',
+    a: 'Combined Listings finds the variant picker, gallery and product cards on its own. It has a profile for Dawn, places the row under the variant picker on Horizon, and falls back to the add-to-cart form on other themes. If the row lands in an odd spot, add the app block or use Pick on store under Storefront design → Placement in the app. It is built for the Online Store.',
   },
   {
     q: 'How much does it cost?',

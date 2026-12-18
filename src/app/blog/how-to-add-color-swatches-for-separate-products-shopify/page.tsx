@@ -108,8 +108,8 @@ const PostPage = () => (
       The live preview shows the result before you save.
     </p>
     <p>
-      If the row sits in the wrong place, add the app block to your product template. Without a block, enter a selector under
-      Placement (advanced) in Design. The row is placed right after the first element that matches.
+      If the row sits in the wrong place, open Storefront design → Placement and click <strong>Pick on store</strong>. Your store opens: click the
+      spot, choose Above, Below, Inside top or Inside bottom, save there, then press Save in the app. Or add the app block to your product template; if the block is on the page, it decides and Placement is ignored.
     </p>
 
     <h2>Many products? Group by rule</h2>
