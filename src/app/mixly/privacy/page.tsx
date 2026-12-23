@@ -151,10 +151,10 @@ const MixlyPrivacyPage = () => {
 
       <h2>6. Data retention &amp; deletion</h2>
       <p>
-        We keep your bundles and aggregated statistics for as long as the app is installed.
+        We keep your bundles, settings and aggregated statistics while the app is installed.
         When you uninstall Mixly, we immediately delete your Shopify sessions and access
-        token and mark the store inactive; your configuration is held a little longer so that
-        reinstalling restores your setup.
+        token and mark the store inactive; your bundles, settings and statistics are kept until
+        Shopify sends the erasure request below, so that reinstalling restores your setup.
       </p>
       <p>
         When Shopify sends the <code>shop/redact</code> request that follows an uninstall —

@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: 'Can I switch between monthly and yearly?',
-    a: 'Yes, from Plans & billing. A switch between Pro and Pro Annual takes effect on your next billing date, so you are never charged twice for the same period, and it does not start a new trial.',
+    a: 'Yes, from Plans & billing. During the free trial, a switch between Pro and Pro Annual applies right away and keeps your remaining free days. After the trial it takes effect on your next billing date, so you are never charged twice for the same period. Switching does not start a new trial.',
   },
   {
     q: 'Is support different on Pro?',

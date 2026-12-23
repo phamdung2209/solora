@@ -132,7 +132,8 @@ const TierlyPrivacyPage = () => {
         <strong>When you uninstall</strong>, your Shopify session and the access tokens it
         holds are deleted immediately, and your store is marked uninstalled. Your offers,
         settings and statistics are kept for a short period so that reinstalling restores
-        what you had.
+        what you had. On the Free plan, offers with a schedule or variant targeting come back
+        paused, and at most three stay active.
       </p>
       <p>
         <strong>When Shopify sends <code>shop/redact</code></strong> — normally about 48

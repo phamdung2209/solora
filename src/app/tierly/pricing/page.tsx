@@ -63,7 +63,7 @@ const faqs: FaqItem[] = [
     },
     {
         q: 'How do I cancel, and what do I get back?',
-        a: 'Open Plans & billing in the Tierly app and cancel. Pro ends right away and Shopify prorates the time you already paid for. You pick one offer that must stay on, and Tierly keeps up to three offers Free can run. Nothing is deleted.',
+        a: 'Open Plans & billing in the Tierly app and cancel. Pro ends right away and Shopify prorates the time you already paid for. Tierly keeps up to three offers Free can run; if more than three are active, you pick one that must stay on. Nothing is deleted.',
     },
     {
         q: 'What happens when I reach the Free limit?',
@@ -83,7 +83,7 @@ const faqs: FaqItem[] = [
     },
     {
         q: 'Can I switch between monthly and yearly?',
-        a: 'Yes, from Plans & billing in the app. The change takes effect at your next billing cycle, so you keep what you have already paid for, and it does not start a new trial.',
+        a: 'Yes, from Plans & billing in the app. During the free trial the change applies right away and you keep your remaining free days. After the trial it takes effect at your next billing cycle, so you keep what you have already paid for. It does not start a new trial.',
     },
     {
         q: 'Does support depend on my plan?',
@@ -211,7 +211,8 @@ const TierlyPricingPage = () => (
                         a new one.
                     </p>
                     <p>
-                        Switching cadence takes effect at your next renewal rather than immediately.
+                        Switching cadence during the free trial applies right away and keeps your
+                        remaining free days. After the trial it takes effect at your next renewal.
                         Cancel whenever you like; Shopify prorates the period you have already paid
                         for.
                     </p>
@@ -227,11 +228,11 @@ const TierlyPricingPage = () => (
                 <Callout title="What happens when you downgrade">
                     Free runs up to three active offers, so Tierly keeps up to three running and
                     pauses the rest. Two things are Pro-only — scheduling and variant-level
-                    targeting — so any active offer that uses one of them is paused until you
-                    upgrade or edit it. Nothing is deleted either way: your offers, their targeting
-                    and your statistics stay put. When you drop to Free you pick one offer that
-                    must stay on, and Tierly keeps up to three offers Free can run, and upgrading doesn&rsquo;t switch paused offers back on: you
-                    turn on the ones you want.
+                    targeting — so any active offer that uses one of them is paused. Nothing is
+                    deleted either way: your offers, their targeting and your statistics stay put.
+                    When you cancel with more than three active offers, you pick one that must stay
+                    on. Upgrading doesn&rsquo;t switch paused offers back on: you turn on the ones
+                    you want.
                 </Callout>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                     Analytics is a Pro feature, but the numbers keep accruing on Free — the

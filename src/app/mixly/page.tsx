@@ -120,7 +120,7 @@ const features = [
 const spots = [
     {
         title: 'Product page',
-        text: 'The bundle offer lists every product with real prices, the total and what the shopper saves, with one button that adds the whole bundle.',
+        text: 'The bundle offer lists the products with real prices, the total and what the shopper saves. On Frequently Bought Together and Buy X Get Y one button adds the whole bundle.',
         src: '/guides/mixly/bundle-offer.webp',
         alt: 'A Classic Tee product page. The Mixly bundle offer lists the tee, a Canvas Tote and a Sticker Pack with a total of $54.40 instead of $64.00. The shopper clicks Add bundle to cart and the cart opens with all three.',
     },

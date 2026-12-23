@@ -173,7 +173,8 @@ const CombinedListingsPrivacyPage = () => {
         <code>localeManual</code> flag recording whether you chose the language yourself — that
         remembers your admin language for a year. Because the app runs inside Shopify Admin&rsquo;s
         iframe, these are set as <code>SameSite=None; Secure; Partitioned</code>. Your browser&rsquo;s
-        local storage remembers whether you dismissed the setup checklist.
+        local storage remembers whether you collapsed the setup checklist, closed the review or
+        partner cards, and saw the latest what&rsquo;s-new note.
       </p>
       <p>
         On your storefront, the Combined Listings script sets no cookies and does no tracking. It

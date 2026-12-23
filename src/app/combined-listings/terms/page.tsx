@@ -52,15 +52,16 @@ const CombinedListingsTermsPage = () => {
       <h2>4. Plans &amp; billing</h2>
       <p>
         Combined Listings offers a Free plan and three paid monthly plans — Starter, Growth and Pro
-        — that differ only in how many groups you can create. Paid subscriptions are billed through
+        — that differ only in how many groups can be live. Paid subscriptions are billed through
         Shopify&rsquo;s billing system and are subject to Shopify&rsquo;s terms. Current prices are
         $9.99, $19.99 and $39.99 per month; a shop&rsquo;s first paid subscription includes a 7-day
         free trial. Prices are shown in the app and may change with notice.
       </p>
       <p>
         You can cancel at any time. Canceling moves your store to the Free plan immediately and
-        Shopify credits the unused part of the billing period. Moving to a lower paid plan takes
-        effect at your next billing cycle. When a lower plan allows fewer groups, your most
+        Shopify credits the unused part of the billing period. After the free trial, moving to a
+        lower paid plan takes effect at your next billing cycle. During the trial, a plan switch
+        applies right away and keeps your remaining free days. When a lower plan allows fewer groups, your most
         recently edited groups stay live up to the new limit (10 on Free) and the rest are{' '}
         <strong>paused, not deleted</strong>: their swatches are hidden and they stay editable.
         Upgrading does not switch paused groups back on; you resume the ones you want.

@@ -61,10 +61,10 @@ const TierlyTermsPage = () => {
       <p>
         If your plan drops to Free, offers beyond what the Free plan allows are{' '}
         <strong>paused, not deleted</strong>. Tierly keeps up to three active offers running where it
-        can — but scheduling and variant-level targeting are Pro features, so if your
-        active offers use them, those pause until you upgrade or edit them. Your
-        configuration and your statistics are retained. When you drop to Free you choose which
-        active offers stay on, and upgrading does not switch paused offers back on: you turn
+        can — but scheduling and variant-level targeting are Pro features, so active
+        offers that use them are paused. Your
+        configuration and your statistics are retained. When you cancel with more than three
+        active offers, you choose one eligible offer that must stay on. Upgrading does not switch paused offers back on: you turn
         on the ones you want.
       </p>
 

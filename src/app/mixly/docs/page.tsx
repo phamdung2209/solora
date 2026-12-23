@@ -87,7 +87,7 @@ const steps = [
   },
   {
     title: 'Shoppers see the offer on your storefront',
-    text: 'Mixly shows the bundle on your product page with real prices, the total, and what the shopper saves — with one button that adds every product in it to the cart.',
+    text: 'Mixly shows the bundle on your product page with real prices, the total, and what the shopper saves — and on Frequently Bought Together and BOGO one button adds every product in it to the cart.',
   },
   {
     title: 'Shopify applies the discount at checkout',
@@ -168,7 +168,7 @@ const setupPaths = [
 
 const productRules = [
   'Every bundle needs at least one product, and every quantity is a whole number of 1 or more.',
-  'Each product appears once. Add the same one twice and Mixly merges the entries; add both a single variant and the whole product and the whole product wins.',
+  'Each product appears once. Add the same one twice and Mixly merges the entries; add both a single variant and the whole product and the whole product wins. On a BOGO this applies to each side separately, so one product can be on both.',
   'A BOGO bundle needs at least one product on the Customer buys side and one on the Customer gets side.',
   'A Build Your Own bundle needs a Minimum items of 2 or more — one item is not a combination.',
 ]
@@ -227,7 +227,7 @@ const storefrontSpots: { icon: typeof LayersIcon; title: string; text: ReactNode
   {
     icon: LayersIcon,
     title: 'Product page',
-    text: 'The bundle offer block lists every product in the bundle, badges the one being viewed as This item, and shows the total next to what the shopper saves. On Frequently Bought Together and BOGO bundles one button adds the whole bundle to the cart. A Build Your Own bundle has an Add button on each product card, counts how many more products are needed to unlock the offer, and shows a Go to cart button once it is unlocked.',
+    text: 'The bundle offer block lists the bundle’s products (up to 8 cards, or 8 on each side of a BOGO, with a note for the rest), badges the one being viewed as This item, and shows the total next to what the shopper saves. On Frequently Bought Together and BOGO bundles one button adds the whole bundle to the cart. A Build Your Own bundle has an Add button on each product card, counts how many more products are needed to unlock the offer, and shows a Go to cart button once it is unlocked.',
   },
   {
     icon: CartIcon,
@@ -259,6 +259,8 @@ const blockReasons = [
   'No live bundle applies to this product.',
   'Cart is empty. Add a product to preview this.',
   'No live bundle applies to this cart.',
+  'This cart already qualifies for a live bundle, so there is nothing to suggest.',
+  'Mixly could not load product data. Check the connection and reload.',
   'Shows on product and cart pages only.',
 ]
 
@@ -388,7 +390,7 @@ const planSteps = [
   },
   {
     title: 'Switch monthly and yearly',
-    text: 'Choose Switch to yearly or Switch to monthly on the same page. The switch takes effect on your next billing date, so you are never charged twice for one period.',
+    text: 'Choose Switch to yearly or Switch to monthly on the same page. During the free trial the switch applies right away and keeps your remaining free days; after the trial it takes effect on your next billing date, so you are never charged twice for one period.',
   },
   {
     title: 'Downgrade to Free',
@@ -415,7 +417,7 @@ const uninstallFacts = [
   'Bundle discounts stop applying immediately, because the Shopify Function is removed with the app, and the storefront widgets stop rendering.',
   'Mixly drops its saved store sessions as soon as Shopify reports the uninstall.',
   'Your bundles, settings and statistics are kept until Shopify sends its store-erasure request, then they are deleted. The privacy policy has the details.',
-  'A store that comes back starts on the Free plan until it subscribes again.',
+  'A store that comes back starts on the Free plan until it subscribes again. On Free, Build Your Own and scheduled bundles are paused, and at most three others stay on.',
   'The free trial is once per store, so reinstalling does not start a new one.',
   'Paused bundles from a downgrade stay paused after a reinstall. Turn on the ones you want.',
 ]
@@ -887,7 +889,7 @@ const MixlyDocsPage = () => (
               width={1200}
               height={750}
               alt="A Classic Tee product page. Below it the Mixly bundle offer lists the tee, marked This item, a Canvas Tote and a Sticker Pack, with a total of $54.40 instead of $64.00. The shopper clicks Add bundle to cart, the button reads Adding, and the cart opens with all three products."
-              caption="The bundle offer block on a product page: every product, the total, what the shopper saves, and one button that adds the lot."
+              caption="The bundle offer block on a product page: the bundle’s products, the total and what the shopper saves. Frequently Bought Together and BOGO have one button that adds the whole bundle."
             />
 
             <div className="space-y-4">
@@ -948,7 +950,7 @@ const MixlyDocsPage = () => (
               <p>
                 Everything else the block says is a text field too, gathered under{' '}
                 <strong className="font-semibold text-foreground">
-                  Text (translate to your language)
+                  Text (leave blank to translate automatically)
                 </strong>{' '}
                 — Total, You save, Add bundle to cart, This item, free, the add-to-cart error
                 message, and the rest.
@@ -1003,7 +1005,7 @@ const MixlyDocsPage = () => (
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                 Your bundles list only grows an{' '}
                 <strong className="font-semibold text-foreground">Order</strong> column once two or
-                more <em>active</em> bundles cover the same product or variant. Until that happens,
+                more <em>live</em> bundles (switched on and inside their schedule) cover the same product or variant. Until that happens,
                 ordering could not change what any shopper gets, so the control stays hidden rather
                 than inviting you to rank things that never compete. Once it appears, Move up and
                 Move down set the order, and the list saves as you go.

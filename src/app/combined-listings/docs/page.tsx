@@ -121,9 +121,8 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "Stock doesn't show on swatches.",
     a: (
       <>
-        Stock and prices come from your store’s Storefront API. They appear once the app has
-        created its storefront token, which happens the first time you save your{' '}
-        <Bold>Swatches</Bold> or <Bold>Card per variant</Bold> settings.
+        Stock and prices are read live from your store. They appear once you have saved a group, or
+        your <Bold>Swatches</Bold> or <Bold>Card per variant</Bold> settings, for the first time.
       </>
     ),
   },
@@ -137,7 +136,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'My swatches vanished after I downgraded or canceled.',
-    a: 'Your new plan allows fewer live groups, so the groups beyond the limit were paused and their swatches hidden. Nothing was deleted. Home lists the paused groups. In Groups, filter by Paused and choose Resume group on the ones you want, up to your limit. Upgrading does not resume them for you.',
+    a: 'Your new plan allows fewer live groups, so the groups beyond the limit were paused and their swatches hidden. Nothing was deleted. Home lists the paused groups. In Product groups, filter by Paused and choose Resume group on the ones you want, up to your limit. Upgrading does not resume them for you.',
   },
   {
     q: 'I cannot add a product to a group.',
@@ -145,7 +144,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'Some CSV rows were rejected.',
-    a: 'Download the error report on the import results. Each row names a line number and the problem. The usual causes are a row without exactly 8 columns, a swatch_type that is not color, image or text, a repeated option_value in the same group, a product_handle that does not exist in your store, and a product that already sits in another group.',
+    a: 'Download the error report on the import results. Each row names a line number and the problem. The usual causes are a row without exactly 8 columns, a swatch_type that is not color, image or text, a color value that is not valid, a repeated option_value in the same group, a product_handle that does not exist in your store, and a product that already sits in another group.',
   },
   {
     q: 'My rule did not group my products.',
@@ -157,7 +156,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'A swatch shows blank or looks broken.',
-    a: 'The swatch has no valid color. Color swatches take a hex code such as #1a73e8. Open Health, look for Swatches with no valid color, and fix the value in the group editor.',
+    a: 'The swatch has no valid color. Color swatches take a hex code such as #1a73e8 or a CSS color name. Open Health, look for Swatches with no valid color, and fix the value in the group editor.',
   },
   {
     q: 'I changed a product’s URL handle. Do the swatches still work?',
@@ -419,7 +418,7 @@ const CombinedListingsDocsPage = () => (
               <h3 className="text-base font-semibold">2. A rule on product titles</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Rule type <Bold>Title prefix</Bold>, Separator <Code>{' - '}</Code> (space, hyphen,
-                space), Option name <Code>Color</Code>. Everything before the separator is the group
+                space), Option name <Code>Color</Code>. Everything before the last separator is the group
                 and everything after it is the option value:
               </p>
               <div className="mt-4">
@@ -442,7 +441,7 @@ const CombinedListingsDocsPage = () => (
                 <Code>Color</Code>. A product tagged <Code>family:classic-tee</Code> joins the group{' '}
                 <Code>classic-tee</Code>. Its option value is read from a tag written as the option
                 name, a colon and the value, such as <Code>Color:Red</Code>. Without that tag, the
-                product’s title is used.
+                product’s title is used, minus the words all the titles share at the start or end.
               </p>
             </div>
 
@@ -452,7 +451,7 @@ const CombinedListingsDocsPage = () => (
                 Rule type <Bold>Metafield</Bold>, Metafield key <Code>custom.family</Code>, Option
                 name <Code>Color</Code>. Products with the same value in that metafield, say{' '}
                 <Code>Classic Tee</Code>, become one group named after that value. Option values default
-                to each product’s title.
+                to each product’s title, minus the words all the titles share at the start or end.
               </p>
             </div>
 
@@ -470,8 +469,8 @@ const CombinedListingsDocsPage = () => (
 
         <Section id="auto-group" eyebrow="Groups" title="Group a catalog by rule">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Auto-group builds groups from products that match a rule: a Title prefix (everything
-            before a separator becomes the group), a Tag prefix such as color:, or a Metafield key
+            Auto-grouping builds groups from products that match a rule: a Title prefix (everything
+            before the last separator becomes the group), a Tag prefix such as color:, or a Metafield key
             such as custom.family. Click{' '}
             <strong className="font-semibold text-foreground">Preview rule</strong> to see the
             groups, conflicts and duplicates before anything is created. All three rule types keep working after you save them: a new or edited product that matches joins its group on its own. A rule never creates a new group by itself, and a change to a metafield alone may need Run rule now.
@@ -496,7 +495,7 @@ const CombinedListingsDocsPage = () => (
 
         <Section id="csv" eyebrow="Groups" title="Import and export">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Import / export moves groups in and out as a CSV file.{' '}
+            Import &amp; export moves groups in and out as a CSV file.{' '}
             <strong className="font-semibold text-foreground">Export CSV</strong> gives every
             group&rsquo;s handle, title, option and members, ready to edit and re-import. Imports
             run in the background; when one finishes you see how many groups were imported and can
@@ -521,7 +520,7 @@ const CombinedListingsDocsPage = () => (
                 ['product_handle', 'The product’s handle in your store, the last part of its URL.', <Code key="ph">classic-tee-red</Code>, 'Required'],
                 ['option_value', 'This product’s value for the option.', <Code key="ov">Red</Code>, 'Required'],
                 ['swatch_type', 'How the value is shown: color, image or text.', <Code key="st">color</Code>, 'Required'],
-                ['swatch_value', 'A hex code for color, an image URL for image. Leave blank for text.', <Code key="sv">#d72c0d</Code>, 'Optional'],
+                ['swatch_value', 'A hex code or CSS color name for color, an image URL for image. Leave blank for text.', <Code key="sv">#d72c0d</Code>, 'Optional'],
                 ['position', 'Order inside the group, starting at 0. Defaults to the row order.', <Code key="po">0</Code>, 'Optional'],
               ]}
             />
@@ -619,7 +618,7 @@ const CombinedListingsDocsPage = () => (
               ['Swatches with no valid color', 'A product has no swatch color set, or one that is not a valid color.', 'Fix swatch colors'],
               ['Groups that have never synced', 'The group has not been pushed to Shopify yet, so no swatch shows on the storefront.', 'Sync groups'],
               ['Groups edited since they last synced', 'The storefront is still showing the old colors.', 'Resync groups'],
-              ['Products no longer in Shopify', 'A product in the group was deleted, so its swatch points at a page that no longer exists.', 'Review groups'],
+              ["Products shoppers can't open", 'A product in the group is deleted, draft, archived or not published to your Online Store, so it has no working swatch.', 'Review groups'],
             ]}
           />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -660,7 +659,7 @@ const CombinedListingsDocsPage = () => (
         <Section id="markets" eyebrow="Compatibility" title="Markets and currencies">
           <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
             <p>
-              Groups belong to your products, so the same groups show in every market. Once you have saved your Swatches settings,
+              Groups belong to your products, so the same groups show in every market. Once you have saved a group, or your Swatches or Card per variant settings,
               each swatch looks up availability and price for the shopper’s country, and the
               price in its tooltip is shown in that market’s currency and the shopper’s number format.
               A sold-out swatch is flagged in the tooltip too.
@@ -712,8 +711,9 @@ const CombinedListingsDocsPage = () => (
               resume them, up to your new limit.
             </li>
             <li>
-              <Bold>Downgrade.</Bold> A move to a lower paid plan takes effect at your next billing
-              cycle. Canceling moves you to Free straight away and Shopify credits the unused part of
+              <Bold>Downgrade.</Bold> After the free trial, a move to a lower paid plan takes effect at
+              your next billing cycle. During the trial, any plan switch applies right away and keeps
+              your remaining free days. Canceling moves you to Free straight away and Shopify credits the unused part of
               the period.
             </li>
             <li>

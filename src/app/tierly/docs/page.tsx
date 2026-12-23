@@ -116,7 +116,7 @@ const setupPaths = [
             'Switch the top template selector to Products → Default product.',
             'Click Add block in the product information area, open the Apps group, and pick Tierly price table.',
             'Drag it where you want it — just under the quantity selector works well — then Save.',
-            'Optional: on the Cart template, add the Tierly cart upsell block to nudge shoppers who are one unit away from the next tier.',
+            'Optional: on the Cart template, add the Tierly cart upsell block to nudge shoppers toward the next tier.',
         ],
     },
 ]
@@ -1134,11 +1134,11 @@ const TierlyDocsPage = () => (
                             },
                             {
                                 title: 'Switch between monthly and yearly',
-                                text: 'Pick the other Pro plan. The change takes effect at your next billing cycle, so you keep what you already paid for, and no new trial starts.',
+                                text: 'Pick the other Pro plan. During the free trial the change applies right away and you keep your remaining free days. After the trial it takes effect at your next billing cycle, so you keep what you already paid for. No new trial starts.',
                             },
                             {
                                 title: 'Cancel',
-                                text: 'Cancel from Plans & billing. Pro ends right away, Shopify prorates the unused time, and you pick one offer that must stay on while Tierly keeps up to three offers Free can run.',
+                                text: 'Cancel from Plans & billing. Pro ends right away and Shopify prorates the unused time. Tierly keeps up to three offers Free can run; if more than three are active, you pick one that must stay on.',
                             },
                             {
                                 title: 'After a downgrade',
@@ -1339,6 +1339,8 @@ const TierlyDocsPage = () => (
                             </Link>{' '}
                             describes. Tierly stores no customer records. A free trial is not
                             repeated if you reinstall.
+                            A store that comes back on Free has offers with a schedule or variant
+                            targeting paused, and at most three offers stay active.
                         </p>
                     </div>
                 </Section>

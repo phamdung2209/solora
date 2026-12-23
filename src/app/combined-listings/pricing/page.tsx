@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: 'What happens if I downgrade?',
-    a: 'A move to a lower paid plan takes effect at your next billing cycle, so you keep what you already paid for. When your group count is above the new limit, your most recently edited groups stay live up to the limit and the rest are paused, with their swatches hidden. Nothing is deleted, paused groups stay editable, and you can resume them later up to your limit.',
+    a: 'After the free trial, a move to a lower paid plan takes effect at your next billing cycle, so you keep what you already paid for. During the trial, any plan switch applies right away and keeps your remaining free days. When your group count is above the new limit, your most recently edited groups stay live up to the limit and the rest are paused, with their swatches hidden. Nothing is deleted, paused groups stay editable, and you can resume them later up to your limit.',
   },
   {
     q: 'Can I cancel at any time?',
@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: 'How do upgrades work?',
-    a: 'Upgrades apply immediately and keep your groups as they are. Switching from one paid plan to another never starts a second trial. If you had groups paused after an earlier downgrade, resume the ones you want, up to your new limit.',
+    a: 'Upgrades apply immediately and keep your groups as they are. Switching from one paid plan to another never starts a second trial; a switch during the trial keeps your remaining free days. If you had groups paused after an earlier downgrade, resume the ones you want, up to your new limit.',
   },
   {
     q: 'How am I billed, and in which currency?',
@@ -245,7 +245,7 @@ const CombinedListingsPricingPage = () => (
             Prices are flat: <strong className="font-semibold text-foreground">$9.99, $19.99 or
             $39.99 a month</strong>, with no usage fees and no revenue share. Your first paid plan
             starts with a <strong className="font-semibold text-foreground">7-day free trial</strong>.
-            Switching between paid plans does not start another one.
+            Switching between paid plans does not start another one; a switch during the trial applies right away and keeps your remaining free days.
           </p>
         </div>
       </Section>
@@ -257,8 +257,9 @@ const CombinedListingsPricingPage = () => (
         lead="Changing plans never deletes anything."
       >
         <Callout title="What happens when you downgrade or cancel">
-          Moving to a lower paid plan takes effect at your next billing cycle. Canceling moves
-          you to Free straight away and Shopify credits the unused part of the period. When the
+          After the free trial, moving to a lower paid plan takes effect at your next billing cycle.
+          During the trial, any plan switch applies right away and keeps your remaining free days.
+          Canceling moves you to Free straight away and Shopify credits the unused part of the period. When the
           new limit is lower than your group count, your most recently edited groups stay live up
           to that limit (10 on Free) and the rest are paused, with their swatches hidden. Nothing
           is deleted and paused groups stay editable. Upgrading doesn&rsquo;t turn them back on:
