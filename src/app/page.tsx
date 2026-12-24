@@ -62,6 +62,7 @@ const apps = [
     tagline: 'Quantity breaks that show shoppers what they save and apply at checkout, with no discount codes.',
     mark: '◆',
     icon: '/solora-tierly.webp',
+    page: '/tierly/',
     status: 'live',
     pricing: 'Free: 3 active offers · Pro: $9.99/mo or $99/yr',
     description:
@@ -78,6 +79,7 @@ const apps = [
     tagline: 'Product bundles that discount what is already in the cart.',
     mark: '◈',
     icon: '/solora-mixly.png',
+    page: '/mixly/',
     status: 'live',
     pricing: 'Free: 3 active bundles · Pro: $12.99/mo or $129/yr',
     description:
@@ -94,6 +96,7 @@ const apps = [
     tagline: 'Color swatches that link separate products into one listing.',
     mark: '◇',
     icon: '/solora-combined-listings.png',
+    page: '/combined-listings/',
     status: 'live',
     pricing: 'Free: 10 groups · paid plans from $9.99/mo',
     description:
@@ -107,9 +110,48 @@ const apps = [
   },
 ]
 
+const publisher = { '@id': `${siteConfig.url}/#organization` }
+
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      ...publisher,
+      name: siteConfig.name,
+      legalName: siteConfig.legalEntity,
+      url: `${siteConfig.url}/`,
+      logo: `${siteConfig.url}/favicon.png`,
+      email: siteConfig.email,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.url}/#website`,
+      name: siteConfig.name,
+      url: `${siteConfig.url}/`,
+      description: siteConfig.description,
+      publisher,
+    },
+    ...apps.map(({ name, description, icon, page, links }) => ({
+      '@type': 'SoftwareApplication',
+      '@id': `${siteConfig.url}${page}#app`,
+      name,
+      description,
+      url: siteConfig.url + page,
+      image: siteConfig.url + icon,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Shopify',
+      sameAs: links[0].href,
+      offers: { '@type': 'Offer', name: 'Free plan', price: 0, priceCurrency: 'USD' },
+      publisher,
+    })),
+  ],
+})
+
 const HomePage = () => {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
       {/* Hero */}
       <section className="border-b">
         <div className="mx-auto max-w-6xl px-6 pb-20 pt-20 md:pt-28">
