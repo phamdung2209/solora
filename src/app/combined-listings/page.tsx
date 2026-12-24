@@ -72,7 +72,7 @@ const steps = [
 const features = [
   {
     title: 'Swatches where shoppers browse',
-    text: 'The same swatch row on the product page, on collection cards and in search results.',
+    text: 'A swatch row on the product page, on collection cards and in search results. Cards show up to 8 swatches, then “+N”.',
     src: '/guides/combined-listings/collection-swatches.webp',
     alt: 'A New in collection of a tee, a hoodie, a tote and a cap, each card with its own row of color swatches. The shopper clicks Navy under the hoodie and the Everyday Hoodie - Navy page opens.',
   },

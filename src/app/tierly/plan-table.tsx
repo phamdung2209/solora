@@ -33,7 +33,7 @@ const groups: { title: string; rows: Row[] }[] = [
     {
         title: 'Storefront',
         rows: [
-            { label: 'Price table as a table or cards', free: true, pro: true, core: true },
+            { label: 'Price table as a table, cards or list', free: true, pro: true, core: true },
             { label: 'Accent color, corner radius and editable labels', free: true, pro: true },
             { label: 'Cart upsell toward the next tier', free: true, pro: true, core: true },
             { label: 'Ends-in countdown', free: false, pro: true },

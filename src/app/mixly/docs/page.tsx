@@ -168,7 +168,7 @@ const setupPaths = [
 
 const productRules = [
   'Every bundle needs at least one product, and every quantity is a whole number of 1 or more.',
-  'Each product appears once. Add the same one twice and Mixly merges the entries; add both a single variant and the whole product and the whole product wins. On a BOGO this applies to each side separately, so one product can be on both.',
+  'Each product appears once. Add the same one twice and Mixly merges the entries; add both a single variant and the whole product and the whole product wins. All sizes of a product ticked count as one item; only some of them count as one item each. On a BOGO this applies to each side separately, so one product can be on both.',
   'A BOGO bundle needs at least one product on the Customer buys side and one on the Customer gets side.',
   'A Build Your Own bundle needs a Minimum items of 2 or more — one item is not a combination.',
 ]
@@ -267,6 +267,7 @@ const blockReasons = [
 const healthChecks = [
   'The checkout discount was deleted in Shopify (broken), or is switched off or could not be verified (needs attention).',
   'Shopify rejected the last sync, or Mixly lost access to your store and needs a reinstall (broken).',
+  'Your bundles are too large for checkout (broken): trim items from the largest bundle or pause one, then retry the sync.',
   'The sync is behind: a bundle was changed after the last sync.',
   'A product used by a bundle was deleted.',
   'You have more active bundles than the Free plan allows.',
@@ -400,7 +401,9 @@ const planSteps = [
 
 const limits = [
   ['Active bundles', 'Free: 3. Pro: unlimited.'],
-  ['Items per bundle', '40'],
+  ['Items per bundle', '40. A product with all its sizes counts as one.'],
+  ['Items across all live bundles', 'About 450 in large bundles, or about 50 small bundles. Past that, Mixly keeps your previous setup live and tells you.'],
+  ['Very large carts', 'At about 100 lines or more, big bundles can get a partial discount or none.'],
   ['Item quantity', 'A whole number of 1 or more'],
   ['Build Your Own minimum items', '2 or more'],
   ['Percentage discount', 'Up to 100'],
@@ -441,7 +444,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'I do not see the Order column on my bundles list',
-    a: 'It only appears when two or more live bundles (switched on and inside their schedule) cover the same product or variant. With no overlap, order could not change what a shopper gets, so Mixly leaves the column out rather than asking you to rank things that never compete.',
+    a: 'It only appears when two or more live bundles (switched on and inside their schedule) cover the same product or variant. With no overlap, order could not change what a shopper gets, so Mixly leaves the column out rather than asking you to rank things that never compete. The list also has to be on Priority order, on the All tab, with an empty search.',
   },
   {
     q: 'I deleted a product that was in a bundle',
@@ -833,7 +836,8 @@ const MixlyDocsPage = () => (
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
             From the bundles list you can pause, duplicate or delete any bundle. Pausing takes it
             off your storefront and out of checkout without losing the setup, and duplicating is the
-            quickest way to build a second bundle from one that already works.
+            quickest way to build a second bundle from one that already works. The list shows 25
+            bundles a page, with search by name, status tabs and sorting.
           </p>
         </Section>
 
@@ -1007,7 +1011,8 @@ const MixlyDocsPage = () => (
                 <strong className="font-semibold text-foreground">Order</strong> column once two or
                 more <em>live</em> bundles (switched on and inside their schedule) cover the same product or variant. Until that happens,
                 ordering could not change what any shopper gets, so the control stays hidden rather
-                than inviting you to rank things that never compete. Once it appears, Move up and
+                than inviting you to rank things that never compete. It shows with the list on Priority
+                order, on the All tab, with an empty search. Once it appears, Move up and
                 Move down set the order, and the list saves as you go.
               </p>
             </Card>

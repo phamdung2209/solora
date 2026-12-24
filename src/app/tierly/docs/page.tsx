@@ -142,16 +142,19 @@ const blockSettings: { title: string; text: ReactNode }[] = [
         text: (
             <>
                 Render the tiers as a{' '}
-                <strong className="font-semibold text-foreground">Table</strong> or as{' '}
-                <strong className="font-semibold text-foreground">Cards (bundle picker)</strong>. A
-                table reads like a price list; cards read like a choice between packs. Same data
-                either way, so try both and keep whichever suits the product.
+                <strong className="font-semibold text-foreground">Table</strong>, as{' '}
+                <strong className="font-semibold text-foreground">Cards (bundle picker)</strong> or as a{' '}
+                <strong className="font-semibold text-foreground">List (matches your theme)</strong>. A
+                table reads like a price list; cards read like a choice between packs; the list uses your
+                theme&rsquo;s font and has its own background and text colors, a small line above the
+                heading and a footnote. Same data every way, so try them and keep whichever suits the
+                product.
             </>
         ),
     },
     {
         title: 'Accent color & corner radius',
-        text: 'One color drives the highlighted row, the Best value badge and the countdown, so the block picks up your brand without any CSS. Corner radius runs from 0 to 24px — square it off or round it to match your buttons. Set them on each block in the theme editor; with only the app embed on, the default look is used.',
+        text: 'One color drives the highlighted row, the Best value badge and the countdown, so the block picks up your brand without any CSS. Corner radius runs from 0 to 24px — square it off or round it to match your buttons. Set them on each block in the theme editor; with only the app embed on, choose Table or List under Price table look in the embed settings.',
     },
     {
         title: 'Clickable tiers',
@@ -292,7 +295,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     },
     {
         q: 'Import CSV skipped some rows',
-        a: 'A file can hold up to 200 offers. A row that cannot be imported is skipped with its row number and the reason, such as a missing name, a tier that is not valid, or targets that are not chosen. On Free, rows that target variants are skipped and start and end dates are left out, because those are Pro features. Every row that does import is paused so you can review it first.',
+        a: 'A file can hold up to 200 offers and be up to 4 MB; split a bigger one. A row that cannot be imported is skipped with its row number and the reason, such as a missing name, a tier that is not valid, or targets that are not chosen. On Free, rows that target variants are skipped and start and end dates are left out, because those are Pro features. Every row that does import is paused so you can review it first.',
     },
     {
         q: 'The cart upsell does not show in my cart drawer',
@@ -427,6 +430,12 @@ const limits = [
     ['Checkout label', '40 characters', '40 characters'],
     ['Priority', '0 to 1000', '0 to 1000'],
     ['Products in one offer', '400', '400'],
+    [
+        'Products across all live offers',
+        'About 460 to 490 at 3 tiers',
+        'About 460 to 490 at 3 tiers',
+    ],
+    ['Discounted lines in one cart', 'About 130', 'About 130'],
     ['Variants in one offer', 'Not available', '400'],
     ['Collections in one offer', '50', '50'],
     [
@@ -437,6 +446,7 @@ const limits = [
     ['Best value tiers per offer', '1', '1'],
     ['Percentage per tier', 'Above 0, up to 100', 'Above 0, up to 100'],
     ['Offers per CSV import', '200', '200'],
+    ['CSV file size', '4 MB', '4 MB'],
     ['Start and end dates', 'Not available', 'Available'],
     ['Analytics windows', 'Not available', '7, 30 or 90 days'],
     ['Free trial', 'None', '7 days, once per store'],
@@ -809,7 +819,8 @@ const TierlyDocsPage = () => (
                         offers page brings ladders in as paused drafts for you to review before
                         anything goes live, and{' '}
                         <strong className="font-semibold text-foreground">Export CSV</strong> takes
-                        them back out.
+                        them back out. The Quantity breaks page shows 25 offers at a time, with search by
+                        offer name or checkout label, status tabs and sorting.
                     </p>
                 </Section>
 
@@ -961,7 +972,7 @@ const TierlyDocsPage = () => (
                     id="appearance"
                     eyebrow="Appearance"
                     title="Make it match your theme"
-                    lead="The blocks ship deliberately neutral so they inherit your theme rather than fight it. Set the look and wording on each block in Online Store → Themes → Customize — no code, no support ticket. With only the app embed on, the widget uses the default look and texts translated automatically into your store&rsquo;s language."
+                    lead="The blocks ship deliberately neutral so they inherit your theme rather than fight it. Set the look and wording on each block in Online Store → Themes → Customize — no code, no support ticket. With only the app embed on, the embed&rsquo;s Price table look setting switches between Table and List, and labels are translated automatically into your store&rsquo;s language."
                 >
                     <div className="grid gap-3 sm:grid-cols-2">
                         {blockSettings.map(({ title, text }) => (

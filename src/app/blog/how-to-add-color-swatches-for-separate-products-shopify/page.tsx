@@ -46,7 +46,7 @@ const PostPage = () => (
     <h2>What you will end up with</h2>
     <p>
       A row of swatches on each product page, such as Red, Blue and Black, where clicking one opens that color’s own product page. The
-      same row can show on collection and search result cards. Products stay separate: their own inventory, URLs and reviews. Prices
+      row can also show on collection and search result cards, with up to 8 swatches per card. Products stay separate: their own inventory, URLs and reviews. Prices
       and titles are not changed.
     </p>
 

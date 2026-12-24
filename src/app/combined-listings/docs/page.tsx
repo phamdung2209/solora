@@ -275,8 +275,8 @@ const CombinedListingsDocsPage = () => (
             <p>
               A combined listing is a set of separate products — say a Red tee, a Blue tee and a
               Black tee — that shoppers browse as one. Combined Listings links them with a group:
-              each member product gets a swatch, and every product page, collection card and
-              search result in the group shows the whole row. Other pages, including the home page, show no swatches, so a featured collection on the home page has none. Clicking a swatch opens that
+              each member product gets a swatch, and every product page in the group shows the whole
+              row. Collection and search cards show up to 8 swatches, then &ldquo;+N&rdquo; for the rest. Other pages, including the home page, show no swatches, so a featured collection on the home page has none. Clicking a swatch opens that
               color&rsquo;s own product page.
             </p>
             <p>
@@ -380,6 +380,11 @@ const CombinedListingsDocsPage = () => (
               Adding a product that already belongs to another group is blocked, so a storefront
               never shows two rows for one product.
             </Callout>
+
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              The Product groups list shows 25 groups a page, with search by title or handle, status
+              tabs and sorting.
+            </p>
           </div>
         </Section>
 
@@ -473,7 +478,7 @@ const CombinedListingsDocsPage = () => (
             before the last separator becomes the group), a Tag prefix such as color:, or a Metafield key
             such as custom.family. Click{' '}
             <strong className="font-semibold text-foreground">Preview rule</strong> to see the
-            groups, conflicts and duplicates before anything is created. All three rule types keep working after you save them: a new or edited product that matches joins its group on its own. A rule never creates a new group by itself, and a change to a metafield alone may need Run rule now.
+            groups, conflicts and duplicates before anything is created. All three rule types keep working after you save them: a new or edited product that matches joins its group on its own. A rule never creates a new group by itself, a group a rule makes or fills stops at 128 products, and a change to a metafield alone may need Run rule now.
           </p>
 
           <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
@@ -505,7 +510,7 @@ const CombinedListingsDocsPage = () => (
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             Use <Bold>Download template</Bold> for a ready-made file. Every row is one product in a
             group, and rows that share a <Code>group_handle</Code> become one group. A product can
-            appear in one group only, and the header row must be followed by rows with exactly 8
+            appear in one group only, a file can be up to 2,000,000 characters, and the header row must be followed by rows with exactly 8
             columns.
           </p>
 
@@ -736,11 +741,12 @@ const CombinedListingsDocsPage = () => (
             rows={[
               ['Live groups', 'Free 10, Starter 200, Growth 1,000, Pro unlimited'],
               ['Groups per product', 'A product can be in one group at a time'],
-              ['Products per group', 'At least 2 for swatches to have something to switch between'],
+              ['Products per group', 'Up to 128, and at least 2 for swatches to have something to switch between'],
               ['Group title', 'Up to 255 characters'],
               ['Option name', 'Up to 100 characters'],
               ['Group handle', 'Lowercase letters, numbers and dashes'],
               ['CSV rows', 'Exactly 8 columns per row; one product per row'],
+              ['CSV file size', 'Up to 2,000,000 characters'],
               ['Rule preview and run', 'Checks up to 5,000 products'],
               ['Ready to combine suggestions', 'Scans your first 2,500 active products'],
               ['Max cards per product (Card per variant)', 'A whole number from 2 to 20'],

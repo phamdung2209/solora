@@ -89,7 +89,7 @@ const features = [
     },
     {
         title: 'A price table shoppers can see',
-        text: 'Show tiers as a table or as cards in your accent color. Clicking a tier sets the quantity.',
+        text: 'Show tiers as a table, as cards in your accent color, or as a list that matches your theme. Clicking a tier sets the quantity.',
         image: {
             src: '/guides/tierly/tier-ladder.webp',
             alt: 'Quantity cards on a tee product page: 2+, 3+ marked Best value, and 6+, each lighting up as the quantity rises.',
