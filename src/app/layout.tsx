@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 
+import { CrispChat } from '@/components/crisp-chat'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { siteConfig } from '@/lib/site'
@@ -72,6 +73,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
                 <SiteHeader />
                 <main className="min-h-[60vh]">{children}</main>
                 <SiteFooter />
+                <CrispChat />
             </body>
         </html>
     )

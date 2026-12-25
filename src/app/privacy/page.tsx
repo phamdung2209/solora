@@ -42,6 +42,12 @@ const PrivacyHubPage = () => {
           description="Combined listings & color swatches"
         />
       </div>
+      <h2 className="mt-10 text-lg font-semibold">This website</h2>
+      <p className="mt-2 text-muted-foreground">
+        The chat on this site is run by Crisp. It sets cookies that keep your conversation open
+        between visits, and it receives what you write, the pages you view here, your IP address
+        and browser details, and your email if you leave it. We use this only to answer you.
+      </p>
     </LegalShell>
   )
 }

@@ -119,8 +119,8 @@ const SupportPage = () => (
             <div className="min-w-0">
               <h3 className="text-base font-semibold leading-7">Email</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Not installed yet, or can&rsquo;t get to the chat? Email us and we will take it
-                from there.
+                Not installed yet, or can&rsquo;t get to the chat? Use the chat bubble on this
+                site, or email us and we will take it from there.
               </p>
               <a
                 href={`mailto:${siteConfig.email}`}
