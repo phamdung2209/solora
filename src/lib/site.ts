@@ -12,9 +12,9 @@ export const siteConfig = {
   lastUpdated: {
     tierlyPrivacy: 'December 23, 2026',
     tierlyTerms: 'December 23, 2026',
-    mixlyPrivacy: 'December 23, 2026',
+    mixlyPrivacy: 'December 30, 2026',
     mixlyTerms: 'September 7, 2026',
-    combinedListingsPrivacy: 'December 23, 2026',
+    combinedListingsPrivacy: 'December 30, 2026',
     combinedListingsTerms: 'December 23, 2026',
   },
   ogImage: { url: '/og-solora.png', width: 1200, height: 630, alt: 'Solora' },

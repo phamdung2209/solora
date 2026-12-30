@@ -166,6 +166,10 @@ const CombinedListingsPrivacyPage = () => {
         AES-256-GCM. Internal access to store data is restricted to authorized operators, and the
         actions they take are recorded in an audit log.
       </p>
+      <p>
+        Our support team may open your Combined Listings app on your behalf to help you, and every change
+        made that way is logged.
+      </p>
 
       <h2>8. Cookies &amp; local storage</h2>
       <p>
