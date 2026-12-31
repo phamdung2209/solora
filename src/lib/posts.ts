@@ -62,6 +62,13 @@ export const posts = [
       'How color swatches work on Shopify for the variants of one product, how to show them across separate products, and what your theme needs.',
     date: 'December 2, 2026',
   },
+  {
+    slug: 'show-each-color-as-its-own-card-shopify-collection',
+    title: 'How to show each color as its own card on a Shopify collection page',
+    description:
+      'Shopify collections show one card per product. Two ways to give every color its own card, what each one changes, and how to pick.',
+    date: 'December 31, 2026',
+  },
 ] as const
 
 export type PostSlug = (typeof posts)[number]['slug']
