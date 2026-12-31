@@ -69,6 +69,13 @@ export const posts = [
       'Shopify collections show one card per product. Two ways to give every color its own card, what each one changes, and how to pick.',
     date: 'December 31, 2026',
   },
+  {
+    slug: 'volume-discount-not-working',
+    title: 'Volume discount not working on Shopify? 7 things to check',
+    description:
+      'Shoppers buy more but pay full price? Seven checks, from the most common cause to the least, for Shopify discounts and discount apps.',
+    date: 'December 31, 2026',
+  },
 ] as const
 
 export type PostSlug = (typeof posts)[number]['slug']
