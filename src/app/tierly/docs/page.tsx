@@ -306,6 +306,10 @@ const faqs: { q: string; a: ReactNode }[] = [
         a: 'Open Settings → Placement and click Pick on store for the product page or cart page: click the spot on your store, choose Above, Below, Inside top or Inside bottom, save there, then press Save in Tierly. Or place the Tierly price table block yourself in the theme editor; if the block is on the page, the block decides and Placement is ignored.',
     },
     {
+        q: 'What is the Offer idea card on my home page?',
+        a: 'It appears when at least three recent orders stop at the same quantity below the first tier of a live offer, and more orders stop short than reach it. Add a tier opens the offer with a lower tier filled in at half your first saving. Nothing changes until you save, and Not now hides the card.',
+    },
+    {
         q: 'Analytics is locked or shows nothing for an offer',
         a: 'Analytics is a Pro feature. The numbers keep accruing on Free, so they appear when you upgrade. For per-offer figures give the offer its own checkout label before the orders come in, because an offer without a custom label is counted in your store totals only.',
     },

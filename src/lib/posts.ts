@@ -76,6 +76,13 @@ export const posts = [
       'Shoppers buy more but pay full price? Seven checks, from the most common cause to the least, for Shopify discounts and discount apps.',
     date: 'December 31, 2026',
   },
+  {
+    slug: 'product-bundles-without-extra-skus',
+    title: 'How to sell product bundles on Shopify without extra SKUs',
+    description:
+      'Two ways to sell a bundle on Shopify: as its own product or as a discount on real products. What each one means for stock, prices and orders.',
+    date: 'December 31, 2026',
+  },
 ] as const
 
 export type PostSlug = (typeof posts)[number]['slug']

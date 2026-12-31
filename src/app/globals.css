@@ -152,8 +152,18 @@
   text-underline-offset: 4px;
   word-break: break-word;
 }
+.prose-legal h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.prose-legal ol {
+  list-style: decimal;
+}
 .prose-legal ul {
   list-style: disc;
+}
+.prose-legal :is(ol, ul) {
   padding-left: 1.35rem;
   margin-bottom: 1rem;
   color: var(--muted-foreground);
